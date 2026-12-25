@@ -115,7 +115,7 @@ header svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;st
 .card.shake .in{animation:sh .3s}@keyframes sh{25%{transform:translateX(-7px)}60%{transform:translateX(6px)}}
 .tag{position:absolute;left:0;top:0;width:26%;padding:4% 0 4%;background:#fbf2dc;border:solid var(--ink);border-width:0 1.5px 1.5px 0;border-bottom-right-radius:calc(var(--cw)*.09);text-align:center;font-weight:900;line-height:1;letter-spacing:-.05em;color:var(--ink);opacity:0;transition:opacity .2s}
 .face .tag img{position:static;display:block;width:72%;height:auto;margin:8% auto 0}
-.card.me .tag{opacity:1}.ohne .card .tag{opacity:0}
+.tag b{display:block;font-weight:inherit}.tag .z{font-size:.8em;line-height:1.25;letter-spacing:-.09em;margin-left:-.06em}.card.me .tag{opacity:1}.ohne .card .tag{opacity:0}
 
 #ask{position:absolute;top:0;right:0;bottom:0;left:0;z-index:3000;display:none;align-items:center;justify-content:center;background:rgba(30,20,14,.6)}
 #ask.show{display:flex}
@@ -299,7 +299,7 @@ function art(id){const s=su(id),r=rk(id),c=COL[s],p=PALE[s];let b='';
  return svg0(`<rect x="3.500" y="3.500" width="93" height="143" rx="5" fill="none" stroke="${c}" stroke-width="1" opacity=".55"/>${b}<rect x="4" y="4" width="17" height="44" rx="4" fill="#fffdf5"/><rect x="79" y="102" width="17" height="44" rx="4" fill="#fffdf5"/>${sy(s,13.5,38.5,.31)}${sy(s,86.5,111.5,.31,180)}`,'0 0 100 150')}
 const EDEL=(k,o=1)=>`<g transform="scale(${k})" opacity="${o}">${rot(7,'<path d="M0-2Q-4-9 0-15 4-9 0-2z" fill="#fff"/>')}${rot(5,'<circle cy="-2.600" r="1.900" fill="#ffd44a"/>')}</g>`;
 const BACK=uri(svg(`<rect width="100" height="150" fill="#a81d2b"/><rect x="6" y="6" width="88" height="138" rx="4" fill="none" stroke="#fff" stroke-width="1.600"/>${[25,50,75].flatMap((x,i)=>[24,58,92,126].map(y=>[x,y+(i%2?17:0)])).filter(q=>q[1]<140).map(([x,y])=>`<g transform="translate(${x} ${y})">${EDEL(.75)}</g>`).join('')}`,'0 0 100 150'));
-const face=id=>R.deck?`<div class="face"><img alt="" src="karten/${id}.jpg"><span class="tag">${RK[rk(id)]}${symImg(su(id))}</span></div>`:`<div class="face"><img alt="" src="${uri(art(id))}"><span class="ix" style="color:${COL[su(id)]}">${RK[rk(id)]}</span><span class="ix b" style="color:${COL[su(id)]}">${RK[rk(id)]}</span></div>`;
+const face=id=>R.deck?`<div class="face"><img alt="" src="karten/${id}.jpg"><span class="tag"><b${rk(id)===10?' class="z"':''}>${RK[rk(id)]}</b>${symImg(su(id))}</span></div>`:`<div class="face"><img alt="" src="${uri(art(id))}"><span class="ix" style="color:${COL[su(id)]}">${RK[rk(id)]}</span><span class="ix b" style="color:${COL[su(id)]}">${RK[rk(id)]}</span></div>`;
 const rueck=()=>`<div class="back"><img alt="" src="${R.deck?'karten/rueckseite.jpg':BACK}"></div>`;
 const root=document.documentElement;
 /* ---------- Hintergründe: Tapeten um 1850 (Cooper Hewitt, CC0), Quellen in README ---------- */
