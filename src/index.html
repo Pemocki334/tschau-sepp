@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="de-CH" data-bg="stern">
+<html lang="de-CH" data-bg="spalier">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Tschau Sepp</title>
 <meta name="description" content="Tschau Sepp mit Schweizer Jasskarten von etwa 1850, gegen Köbi, Fridolin und Hansueli.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#35608f">
+<meta name="theme-color" content="#97242a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -15,80 +15,87 @@
 <meta name="apple-mobile-web-app-title" content="Tschau Sepp">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,500;0,700;0,900;1,500;1,700&display=swap">
+<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Besley:ital,wght@0,500;0,700;0,900;1,500;1,700&family=UnifrakturMaguntia&display=swap">
 <style>
-:root{color-scheme:light;--ink:#2a211c;--paper:#f8eed8;--rot:#cf4f38;--blau:#35608f;--gelb:#e2c25a;--gruen:#23614f;--slate:#2c3336;--chalk:#f6f0e0;--rahmen:#b98145;--linie:#2a211c;--band:#35608f;--nacht:linear-gradient(transparent,transparent);--cw:78px;--ch:calc(var(--cw)*1.56)}
-[data-bg=blau],[data-bg=gruen]{--linie:#f8eed8}[data-bg=blau]{--band:#b8452f}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#ecdfc3;--linie:#f8eed8;--nacht:linear-gradient(rgba(16,12,24,.5),rgba(16,12,24,.5))}}
+:root{color-scheme:light;--ink:#2a211c;--paper:#f4e7d0;--rot:#b0402e;--blau:#35566f;--gelb:#dcb462;--gruen:#2f6b45;--slate:#2c3336;--chalk:#f6f0e0;--rahmen:#a8743d;--nacht:linear-gradient(rgba(34,22,12,.09),rgba(34,22,12,.09));--zettel:url(bild/papier.jpg) 0 0/240px var(--paper);--schatten:0 0 0 1px rgba(42,33,28,.35),1px 3px 5px rgba(20,12,8,.5);--kopf:#97242a;--dock:url(bild/tapete-streu.jpg) 0 0/220px #41322b;--cw:78px;--ch:calc(var(--cw)*1.56)}
+[data-bg=lilien],[data-bg=schloss]{--kopf:url(bild/gruenband.jpg) 50% 100%/auto 56px #2f6b35}
+[data-bg=streu]{--dock:url(bild/tapete-lilien.jpg) 0 0/190px #c39a55}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#e6d8bd;--nacht:linear-gradient(rgba(16,12,20,.52),rgba(16,12,20,.52));--zettel:linear-gradient(rgba(60,40,20,.14),rgba(60,40,20,.14)),url(bild/papier.jpg) 0 0/240px var(--paper)}}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0}html{background:var(--band)}
+html,body{height:100%;margin:0}html{background:#97242a}
 body{color:var(--ink);font:500 16px/1.42 Besley,Georgia,serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;touch-action:manipulation;overscroll-behavior:none}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid #ffd44a;outline-offset:2px}
-.got{font-weight:900;line-height:1.05;letter-spacing:-.005em}
-/* Druck wie um 1850: die Farbe sitzt leicht neben der Linie */
-.btn,#call,#pass,.say.big{border:2px solid var(--ink);border-radius:7px;color:#fff8e8;background:linear-gradient(var(--f,var(--rot)),var(--f,var(--rot))) 3px 3px no-repeat var(--paper);box-shadow:3px 3px 0 var(--f,var(--rot))}
-/* Schriftband und Namensschild wie auf Under, Ober und König */
-.band,header,.dock{background:var(--nacht),var(--strich) 0 0/170px 36px var(--band)}
-.schild{display:inline-block;color:var(--ink);background:repeating-linear-gradient(90deg,var(--gelb) 0,var(--gelb) 3px,var(--paper) 3px,var(--paper) 7px);border:2px solid var(--ink);border-radius:12px/50%;font-weight:900;white-space:nowrap}
+.got{font-family:'Abril Fatface',Besley,Georgia,serif;font-weight:400;line-height:1.05}
+/* Alles ist aus Papier geschnitten und aufgeklebt: Tapeten, Zettel, Buchstaben */
+.zettel{background:var(--zettel);box-shadow:var(--schatten)}
+.btn,#pass{border-radius:2px;color:#fbf1dc;background:linear-gradient(var(--f,rgba(168,52,38,.9)),var(--f,rgba(168,52,38,.9))),var(--zettel);box-shadow:var(--schatten),inset 0 0 0 4px var(--f,rgba(168,52,38,.9)),inset 0 0 0 5px rgba(251,241,220,.75)}
 #app{position:relative;height:100%;background:var(--nacht),var(--weave);display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;overflow:hidden}
 
-header{display:flex;align-items:center;padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 6px max(12px,env(safe-area-inset-left));border-bottom:2px solid var(--ink);box-shadow:0 3px 0 var(--paper),0 5px 0 var(--ink);position:relative}
-h1{margin:0;flex:1;font-size:var(--ht,22px);line-height:1}
-h1 .schild{padding:9px .75em 8px;text-transform:uppercase}
-header>button{width:40px;height:40px;border-radius:50%;padding:7px;margin-left:5px;flex:none;background:var(--paper);border:2px solid var(--ink)}
+header{display:flex;align-items:center;padding:max(7px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 7px max(10px,env(safe-area-inset-left));position:relative;z-index:0;background:var(--nacht),var(--kopf);box-shadow:0 2px 5px rgba(20,12,8,.45)}
+header::after{content:"";position:absolute;z-index:-1;left:0;right:0;top:calc(100% - 1px);height:39px;background:url(bild/spitze.png) 50% 0/63px 39px repeat-x;pointer-events:none}
+[data-bg=lilien] header::after,[data-bg=schloss] header::after{display:none}
+h1{margin:0;flex:1;line-height:0}
+h1 button{display:block}h1 img,#it img{display:block;width:var(--ht,200px);height:auto}
+header>button{width:40px;height:40px;border-radius:50%;padding:9px;margin-left:5px;flex:none;background:var(--zettel);box-shadow:var(--schatten)}
 header svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #snd[aria-pressed=false] .on{display:none}#snd[aria-pressed=true] .off{display:none}
 
-#opps{display:flex;justify-content:center;padding:14px max(7px,env(safe-area-inset-right)) 0 max(7px,env(safe-area-inset-left));position:relative}
+#opps{display:flex;justify-content:center;padding:15px max(7px,env(safe-area-inset-right)) 0 max(7px,env(safe-area-inset-left));position:relative}
 .opp{flex:0 1 190px;margin:0 3px;text-align:center;position:relative}
 .opp svg{width:var(--av,90px);display:block;margin:0 auto;transition:transform .25s}
-.por{display:block;width:var(--av,90px);height:var(--av,90px);margin:0 auto;border-radius:50%;border:2px solid var(--ink);box-shadow:0 0 0 4px var(--ring,var(--paper)),0 0 0 6px var(--ink);transition:transform .25s}
+.por{display:block;width:var(--av,90px);height:var(--av,90px);margin:0 auto;border-radius:50%;box-shadow:0 0 0 1.5px var(--ink),0 0 0 5px var(--ring,var(--paper)),0 0 0 6px var(--ink),2px 5px 7px 4px rgba(20,12,8,.4);transition:transform .25s}
 .opp .fan{height:calc(var(--ch)*.3);width:100%}
-.opp b{display:inline-block;font-size:14px;line-height:1.2;padding:3px 12px 4px;margin-top:7px}
-.opp:not(.on) b{background:var(--paper)}
-.opp.on .por{--ring:var(--gelb)}.opp.on svg,.opp.on .por{transform:translateY(-2px) scale(1.05)}
+.opp b{display:inline-block;font-family:'Abril Fatface',Besley,serif;font-weight:400;font-size:16px;line-height:1.15;padding:3px 11px 4px;margin-top:6px;white-space:nowrap;background:var(--zettel);box-shadow:var(--schatten);transform:rotate(-2deg)}
+.opp:nth-child(2) b{font-family:UnifrakturMaguntia,Besley,serif;font-size:19px;line-height:1;padding-bottom:3px;transform:rotate(1.5deg)}
+.opp:nth-child(3) b{font-family:Besley,serif;font-weight:900;font-size:14px;transform:rotate(-1deg)}
+.opp.on b{background:linear-gradient(rgba(226,176,72,.8),rgba(226,176,72,.8)),var(--zettel)}
+.opp.on .por{--ring:#e8bd58}.opp.on svg,.opp.on .por{transform:translateY(-2px) scale(1.05)}
 .opp .m{display:none}.opp[data-m=ok] .m1,.opp[data-m=joy] .m2,.opp[data-m=bad] .m3{display:inline}
 .opp[data-m=bad] .por{animation:nein .5s}.opp[data-m=joy] .por{animation:hopp .45s 3}
 @keyframes nein{20%{transform:rotate(-9deg)}45%{transform:rotate(8deg)}70%{transform:rotate(-5deg)}}@keyframes hopp{50%{transform:translateY(-11px)}}
-.say{position:absolute;top:100%;left:50%;margin-top:7px;background:var(--paper);border:2px solid var(--ink);font-weight:700;font-size:15px;padding:6px 11px;border-radius:12px;z-index:2000;opacity:0;transform:translateX(-50%) scale(.7);transition:.16s;pointer-events:none;text-align:center;width:max-content;max-width:140px;line-height:1.2}
-.say.big{font-weight:900;font-size:24px;line-height:1;padding:9px 14px}
-.say::before{content:"";position:absolute;top:-8px;left:calc(50% - 6px);width:11px;height:11px;background:var(--paper);border:solid var(--ink);border-width:2px 0 0 2px;transform:rotate(45deg)}
-.say.big::before{background:var(--rot)}
-.say.show{opacity:1;transform:translateX(-50%)}
+.say{position:absolute;top:100%;left:50%;margin-top:7px;background:var(--zettel);box-shadow:var(--schatten);font-weight:700;font-size:15px;padding:7px 11px 8px;z-index:2000;opacity:0;transform:translateX(-50%) scale(.7);transition:.16s;pointer-events:none;text-align:center;width:max-content;max-width:140px;line-height:1.2}
+.say::before{content:"";position:absolute;top:-6px;left:calc(50% - 6px);width:12px;height:12px;background:var(--paper);transform:rotate(45deg)}
+.say.big{background:none;box-shadow:none;padding:0;max-width:none}.say.big::before{display:none}.say img{display:block;height:33px;width:auto}
+.say.show{opacity:1;transform:translateX(-50%) rotate(-1.5deg)}
 
 #mid{display:flex;align-items:center;justify-content:center;padding:4px max(12px,env(safe-area-inset-right)) 4px max(12px,env(safe-area-inset-left))}#mid>*+*{margin-left:var(--g,20px)}
-.slate,.tafel,#dList>.dl,#dEnd>.dl{background:var(--slate);color:var(--chalk);border:7px solid var(--rahmen);border-radius:4px;box-shadow:0 0 0 2px var(--ink),inset 0 0 0 2px var(--ink)}
+.slate,#dList>.dl,#dEnd>.dl{background:var(--slate);color:var(--chalk);border:7px solid var(--rahmen);border-radius:4px;box-shadow:0 0 0 1px var(--ink),inset 0 0 0 1px var(--ink),2px 4px 7px rgba(20,12,8,.5)}
 .slate{align-self:center;padding:7px 9px 8px;font-size:15px;line-height:1.45;font-style:italic;width:var(--sl,110px);flex:none}
 .slate div{display:flex;justify-content:space-between}.slate span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:6px}.slate span:last-child{font-weight:700;font-style:normal}
 .slate .lang span:first-child{font-size:.8em;line-height:1.8}
 .slate small{display:block;font-size:13px;opacity:.8;border-bottom:1.5px solid rgba(246,240,224,.5);margin-bottom:3px}
 .slot{width:var(--cw);height:var(--ch);position:relative;flex:none;border-radius:8px}
-#pile::before{content:"";position:absolute;top:-15px;right:-15px;bottom:-15px;left:-15px;border-radius:16px;border:2px solid var(--linie);opacity:.75}
-#pile::after{content:"";position:absolute;top:-20px;right:-20px;bottom:-20px;left:-20px;border-radius:20px;border:1px solid var(--linie);opacity:.6}
-#dirn{position:absolute;z-index:1;top:-28px;left:-28px;width:calc(100% + 56px);height:calc(100% + 56px);fill:var(--linie);transition:transform .4s;overflow:visible;pointer-events:none}
+#pile::before{content:"";position:absolute;top:-17px;right:-17px;bottom:-17px;left:-17px;background:var(--zettel);border:15px solid transparent;border-image:url(bild/rahmen.png) 52/15px round;box-shadow:var(--schatten);transform:rotate(-1.2deg)}
+#dirn{position:absolute;z-index:560;top:-30px;left:-20px;right:-20px;bottom:-30px;transition:transform .4s;pointer-events:none}
+#dirn::before,#dirn::after{content:"";position:absolute;left:50%;top:0;width:46px;height:18px;margin-left:-23px;padding:3px 5px;background:url(bild/hand.png) 50% 50%/38px auto no-repeat,var(--zettel);box-shadow:var(--schatten)}
+#dirn::after{top:auto;bottom:0;background-image:url(bild/hand-l.png),url(bild/papier.jpg)}
 #dirn.rev{transform:scaleX(-1)}
-#deck{background:rgba(0,0,0,.2)}
-#dl{position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%);white-space:nowrap;font-weight:700;font-size:14px;line-height:1.2;background:var(--paper);border:2px solid var(--ink);border-radius:8px/50%;padding:2px 10px 3px;pointer-events:none}
-#deck.go #dl{background:var(--rot);color:#fff8e8}
+#deck{background:rgba(20,12,8,.3)}
+#dl{position:absolute;top:calc(100% + 9px);left:50%;transform:translateX(-50%) rotate(1deg);white-space:nowrap;font-weight:700;font-size:14px;line-height:1.2;background:var(--zettel);box-shadow:var(--schatten);padding:3px 11px 4px;pointer-events:none}
+#deck.go #dl{background:linear-gradient(rgba(168,52,38,.9),rgba(168,52,38,.9)),var(--zettel);color:#fbf1dc}
 #deck.go::after{content:"";position:absolute;top:-7px;right:-7px;bottom:-7px;left:-7px;border:3px solid var(--rot);border-radius:13px;animation:pu 1.1s infinite}
 @keyframes pu{50%{opacity:.2}}
-#wish{position:absolute;z-index:600;right:-26px;top:-24px;width:58px;height:58px;border-radius:50%;background:var(--paper);border:2px solid var(--ink);box-shadow:0 0 0 4px var(--rot),0 0 0 6px var(--ink);display:none;align-items:center;justify-content:center}
+#wish{position:absolute;z-index:600;right:-26px;top:-24px;width:58px;height:58px;border-radius:50%;background:var(--zettel);box-shadow:0 0 0 1.5px var(--ink),0 0 0 5px #e8bd58,0 0 0 6px var(--ink),1px 4px 7px 5px rgba(20,12,8,.45);display:none;align-items:center;justify-content:center}
 #wish.show{display:flex}#wish img{width:40px;height:40px}
 
 .bar{width:100%;max-width:900px;margin:auto;display:flex;align-items:center;padding:16px max(16px,env(safe-area-inset-right)) 14px max(14px,env(safe-area-inset-left));min-height:78px}
-#msg{flex:1;margin:0;background:var(--paper);border:2px solid var(--ink);border-radius:7px;font-weight:700;font-size:15px;line-height:1.25;padding:8px 12px 9px;min-height:50px;display:flex;align-items:center}
-#pass{--f:var(--blau);margin-left:12px;flex:none;font-weight:700;min-height:50px;padding:0 14px}
+#msg{flex:1;margin:0;background:var(--zettel);box-shadow:var(--schatten);font-weight:700;font-size:15px;line-height:1.25;padding:8px 13px 9px;min-height:50px;display:flex;align-items:center;transform:rotate(-.4deg)}
+#msg.du{padding-left:67px;background:url(bild/hand.png) 10px 50%/48px auto no-repeat,var(--zettel)}
+#pass{--f:rgba(47,86,115,.92);margin-left:12px;flex:none;font-weight:700;min-height:50px;padding:0 16px}
 #pass[hidden],#call[hidden]{display:none}
-#call{position:relative;margin-left:12px;flex:none;overflow:hidden;font-size:23px;min-width:116px;height:54px;padding:0 12px 2px;text-transform:uppercase;transition:transform .1s}
+#call{position:relative;margin-left:12px;flex:none;min-width:148px;height:50px;background:var(--zettel);box-shadow:var(--schatten);transform:rotate(.6deg);transition:transform .1s}
+#call img{display:block;margin:auto;height:33px;width:auto;pointer-events:none}
 #call:active{transform:scale(.95)}
-#call.idle{--f:var(--paper);color:#7d6b5c;border-color:#7d6b5c}
-#call.armed{--f:var(--gruen)}
-#call i{position:absolute;left:0;bottom:0;height:7px;width:100%;background:var(--gelb);border-top:2px solid var(--ink);transform-origin:left;display:none}
+#call.idle img{opacity:.33;filter:grayscale(1)}
+#call.armed img{filter:drop-shadow(0 0 5px #ffd44a) drop-shadow(0 0 2px #ffd44a)}
+#call i{position:absolute;left:4px;right:4px;bottom:0;height:7px;background:#e8bd58;box-shadow:0 0 0 1px var(--ink);transform-origin:left;display:none}
 #call.live{animation:wob .28s infinite alternate}
 #call.live i{display:block;animation:run var(--t) linear forwards}
 @keyframes run{to{transform:scaleX(0)}}@keyframes wob{to{transform:scale(1.07) rotate(-1.5deg)}}
-.dock{border-top:2px solid var(--ink);box-shadow:0 -3px 0 var(--paper),0 -5px 0 var(--ink);padding:16px 12px max(16px,env(safe-area-inset-bottom))}
+/* oben Bordüre mit Goldleiste, darunter eine zweite Tapete */
+.dock{position:relative;background:var(--nacht),var(--dock);padding:36px 12px max(16px,env(safe-area-inset-bottom));box-shadow:0 -2px 6px rgba(20,12,8,.45)}
+.dock::before{content:"";position:absolute;top:0;left:0;right:0;height:24px;background:url(bild/leiste.jpg) 50% 0/auto 24px repeat-x;box-shadow:0 2px 4px rgba(20,12,8,.5)}
 #hand{height:calc(var(--ch) + 8px);max-width:860px;margin:auto}
 
 #cards{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
@@ -112,31 +119,30 @@ header svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;st
 
 #ask{position:absolute;top:0;right:0;bottom:0;left:0;z-index:3000;display:none;align-items:center;justify-content:center;background:rgba(30,20,14,.6)}
 #ask.show{display:flex}
-#ask>div,.modal>.dl{position:relative;background:var(--paper);color:var(--ink);border-radius:18px;box-shadow:0 0 0 1px var(--ink),0 6px 24px rgba(20,12,8,.4)}
-#ask>div::before,#dRules>.dl::before,#dSet>.dl::before{content:"";position:absolute;top:9px;right:9px;bottom:9px;left:9px;border:1.5px solid var(--ink);border-radius:11px;pointer-events:none}
-#ask>div{padding:26px 24px 24px;width:90vw;max-width:340px}
+#ask>div,.modal>.dl{position:relative;background:var(--zettel);color:var(--ink);box-shadow:var(--schatten)}
+#ask>div,#dRules>.dl,#dSet>.dl,.tafel{border:24px solid transparent;border-image:url(bild/rahmen.png) 52/24px round}
+#ask>div{padding:8px 6px 6px;width:90vw;max-width:340px}
 #ask p{margin:0 0 14px;font-size:24px;text-align:center}
 #ask section{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#ask button{border:2px solid var(--ink);border-radius:9px;padding:12px 6px 9px;font-weight:700;text-align:center;background:#fdf6e6}
+#ask button{border:1.5px solid var(--ink);border-radius:2px;padding:12px 6px 9px;font-weight:700;text-align:center}
 #ask button:hover{background:#fbe7a9}#ask img{display:block;width:60px;height:60px;margin:0 auto 5px}
 
 #intro{position:fixed;top:0;left:0;right:0;bottom:0;z-index:4000;background:var(--nacht),var(--weave);display:none;overflow:auto;-webkit-overflow-scrolling:touch}
 #intro.open{display:flex}
-.in1{margin:auto;width:100%;max-width:560px;padding:max(20px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bottom));text-align:center}
+.in1{margin:auto;width:100%;max-width:560px;padding:max(16px,env(safe-area-inset-top)) 18px max(12px,env(safe-area-inset-bottom));text-align:center}
 .fan5{position:relative;height:calc(var(--fw)*1.6);width:var(--fw);margin:0 auto}
 .fan5 img{position:absolute;left:0;top:0;width:var(--fw);height:calc(var(--fw)*1.56);border-radius:calc(var(--fw)*.085);box-shadow:0 0 0 1.5px var(--ink),0 4px 9px rgba(20,12,8,.4);transform-origin:50% 118%;transform:rotate(var(--r));animation:auf .8s cubic-bezier(.2,.9,.3,1.15) backwards}
 @keyframes auf{from{transform:rotate(0deg) translateY(26%);opacity:0}}
-#intro h2{position:relative;z-index:2;margin:0 0 20px;padding:9px 0;border:2px solid var(--ink);box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--ink);font-size:var(--ft,40px)}
-#intro h2 .schild{padding:.26em .8em .24em;text-transform:uppercase;line-height:1}#intro h2:focus{outline:none}
-.tafel{border-width:9px;padding:15px 17px 18px;text-align:left}
+#intro h2{position:relative;z-index:2;margin:-60px 0 12px;line-height:0}#intro h2:focus{outline:none}#it img{width:var(--ft,320px);margin:auto}
+.tafel{background:var(--zettel);box-shadow:var(--schatten);padding:2px 6px 6px;text-align:left}
 .tafel label{display:block;font-size:18px;font-style:italic}
-#nm{display:block;width:100%;background:none;border:0;border-bottom:2px dashed rgba(246,240,224,.6);color:#fffaf0;font:italic 700 28px/1.2 Besley,Georgia,serif;padding:5px 2px 7px;border-radius:0;-webkit-appearance:none;outline:none;-webkit-user-select:text;user-select:text}
-#nm::placeholder{color:rgba(246,240,224,.38);font-weight:500}#nm:focus{border-bottom-color:var(--gelb);border-bottom-style:solid}
+#nm{display:block;width:100%;background:none;border:0;border-bottom:2px dashed rgba(42,33,28,.6);color:inherit;font:italic 700 28px/1.2 Besley,Georgia,serif;padding:5px 2px 7px;border-radius:0;-webkit-appearance:none;outline:none;-webkit-user-select:text;user-select:text}
+#nm::placeholder{color:rgba(42,33,28,.4);font-weight:500}#nm:focus{border-bottom-color:var(--rot);border-bottom-style:solid}
 .tafel .on1{display:flex;align-items:center;font-size:14px;font-style:normal;line-height:1.35;margin:12px 0 15px;min-height:44px;cursor:pointer}
 .tafel .on1 input{width:24px;height:24px;margin:0 12px 0 2px;flex:none}
 .tafel .btn+.btn{margin-top:13px}
-.links{display:flex;justify-content:center;flex-wrap:wrap;margin:18px -4px 0}
-.links button{min-height:44px;padding:0 13px;margin:4px;font-weight:700;font-size:15px;background:var(--paper);border:2px solid var(--ink);border-radius:10px/50%}
+.links{display:flex;justify-content:center;flex-wrap:wrap;margin:12px -4px 0}
+.links button{min-height:44px;padding:0 13px;margin:4px;font-weight:700;font-size:15px;background:var(--zettel);box-shadow:var(--schatten)}.links button:nth-child(1){transform:rotate(-1.5deg)}.links button:nth-child(3){transform:rotate(1.2deg)}
 
 #dList>.dl,#dEnd>.dl{border-width:12px;border-radius:6px}
 #dList .seg{border-color:var(--chalk);margin-bottom:10px}#dList .seg button{flex:1 1 0;padding:0 4px}#dList .seg button[aria-pressed=true]{background:var(--chalk);color:var(--slate)}
@@ -145,20 +151,20 @@ header svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;st
 #lt tr.w,#dEnd tr.w{color:#ffdf7a}#ln{font-size:15px;min-height:22px}#dList .klein{font-size:14px;opacity:.85;margin-top:16px}#dList .klein button{text-decoration:underline;min-height:44px}
 .modal{position:fixed;top:0;left:0;right:0;bottom:0;z-index:5000;display:none;overflow:auto;-webkit-overflow-scrolling:touch;background:rgba(30,20,14,.68);padding:16px 14px}
 .modal.open{display:flex}
-.modal>.dl{margin:auto;width:100%;max-width:540px;padding:28px 26px 28px}
-#dList>.dl,#dEnd>.dl{padding:20px 20px 24px}
+.modal>.dl{margin:auto;width:100%;max-width:560px;padding:8px 8px 12px}
+#dList>.dl,#dEnd>.dl{padding:20px 20px 24px}.vig{display:block;max-width:100%;height:auto;margin:4px auto 14px}
 .dl h2:focus{outline:none}.dl h2{font-size:29px;margin:0 0 16px}.dl h3{font-size:18px;font-weight:900;margin:26px 0 6px}
 .dl p{margin:0 0 10px}
 .btn{font-weight:700;min-height:50px;padding:0 8px;width:100%;font-size:17px}
-.btn.alt{--f:var(--blau)}
+.btn.alt{--f:rgba(47,86,115,.92)}
 .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;min-height:54px;border-bottom:1px solid rgba(42,33,28,.3);padding:6px 0}
 .row>span{flex:1 1 118px;padding-right:12px}.row span small{display:block;font-size:14px;opacity:.8;line-height:1.3}
 .seg{display:flex;flex:none;border-radius:8px;overflow:hidden;border:2px solid var(--ink)}
 .seg button{min-width:44px;min-height:40px;padding:0 10px;font-weight:700;font-size:15px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.gr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:10px 4px 8px}
+.gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 4px 8px}
 #gn{font-weight:500}
-.gr i{display:block;height:0;padding-top:118%;border:2px solid var(--ink);border-radius:8px}
+.gr i{display:block;height:0;padding-top:66%;box-shadow:var(--schatten)}
 .gr button[aria-pressed=true] i{box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--rot)}
 .code{display:flex;flex-wrap:wrap;margin:4px -4px 14px}.code>*{margin:4px}
 .code input{flex:1 1 150px;font:700 18px Besley,Georgia,serif;padding:10px 12px;border:2px solid currentColor;border-radius:8px;background:none;color:inherit;user-select:text;-webkit-user-select:text}
@@ -173,11 +179,14 @@ header svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;st
 #ez{min-height:24px;margin-top:-6px}
 #dEnd .m{display:none}#dEnd .m2{display:inline}
 
+@media (max-height:600px),(min-width:700px) and (max-height:800px){#dirn::before{display:none}}
+@media (max-width:699px){.opp:first-child:nth-last-child(3) .say{left:62%}}
 @media (max-width:410px){header>button{width:38px;height:38px;padding:6px;margin-left:3px}}
-@media (max-height:520px) and (min-width:560px){#app{grid-template:auto minmax(0,1fr) auto/minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,.85fr)}header,.dock{grid-column:1/-1}header{padding-top:max(2px,env(safe-area-inset-top));padding-bottom:2px}h1{font-size:18px}h1 .schild{padding:5px 12px}.bar{flex-direction:column;justify-content:center;padding:4px max(14px,env(safe-area-inset-right)) 4px 4px}#msg{flex:none;width:100%;justify-content:center;text-align:center;min-height:0}.bar button{margin:10px 0 0!important}.dock{padding-top:11px;padding-bottom:8px}#opps{align-items:center;padding-top:0}.opp{margin:0 7px;flex:0 1 auto}.opp .fan{width:calc(var(--av) + 12px)}.opp b{font-size:12px;padding:2px 8px 3px}.say.big{font-size:18px;padding:7px 10px}.slate{font-size:13px}#deck #dl{font-size:12px}
- .in1{position:relative;max-width:900px;display:flex;align-items:center;padding-top:10px}.in1>*{flex:1 1 0;margin:0 10px}.fan5{flex:none;margin:0 calc(var(--fw)*.75) 54px}#intro h2{position:absolute;left:18px;bottom:4px;width:calc(var(--fw)*2.5);margin:0;padding:6px 0}.links{flex-direction:column;flex:0 1 150px;margin:0}}
-@media (max-height:600px) and (max-width:559px){#opps{padding-top:11px}.slate{font-size:13px;line-height:1.35;padding:4px 8px 5px}.bar{padding-top:9px;padding-bottom:11px;min-height:0}.dock{padding-top:11px}.opp b{margin-top:3px}}
-@media (min-width:700px) and (min-height:700px){body{font-size:18px}.opp{flex-basis:250px}.opp b{font-size:18px}#msg{font-size:20px;padding:12px 18px;min-height:66px}#call{font-size:32px;height:70px;min-width:170px}#pass{font-size:18px;min-height:66px}.slate{font-size:20px;width:200px}.slate small{font-size:16px}#dl{font-size:17px}.say{font-size:18px;max-width:230px}.say.big{font-size:34px}#wish{width:84px;height:84px;right:-40px;top:-36px}#wish img{width:58px;height:58px}#hand{max-width:1040px}.bar{max-width:1080px}header>button{width:46px;height:46px;padding:9px;margin-left:9px}header svg{width:24px;height:24px}.in1{max-width:620px}#nm{font-size:36px}.tafel label{font-size:22px}.tafel .on1{font-size:16px}.links button{font-size:17px}}
+@media (max-height:520px) and (min-width:560px){#app{grid-template:auto minmax(0,1fr) auto/minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,.85fr)}header,.dock{grid-column:1/-1}header{padding-top:max(3px,env(safe-area-inset-top));padding-bottom:3px}header::after{height:26px;background-size:42px 26px}.bar{flex-direction:column;justify-content:center;padding:4px max(14px,env(safe-area-inset-right)) 4px 4px}#msg{flex:none;width:100%;justify-content:center;text-align:center;min-height:0}.bar button{margin:10px 0 0!important}.dock{padding-top:24px;padding-bottom:8px}.dock::before{height:16px;background-size:auto 16px}#opps{align-items:center;padding-top:0}.opp{margin:0 7px;flex:0 1 auto}.opp .fan{width:calc(var(--av) + 12px)}.opp b{font-size:12px;padding:2px 8px 3px}.say img{height:23px}.opp:nth-child(2) b{font-size:14px}.opp:nth-child(3) b{font-size:11px}.slate{font-size:13px}#deck #dl{font-size:12px}
+ .in1{position:relative;max-width:900px;display:flex;align-items:center;padding-top:10px}.in1>*{flex:1 1 0;margin:0 10px}.fan5{flex:none;margin:0 calc(var(--fw)*.75) 54px}#intro h2{position:absolute;left:18px;bottom:2px;width:calc(var(--fw)*2.5);margin:0}.links{flex-direction:column;flex:0 1 150px;margin:0}}
+@media (max-height:600px) and (max-width:559px){#opps{padding-top:11px}.slate{font-size:13px;line-height:1.35;padding:4px 8px 5px}.bar{padding-top:9px;padding-bottom:11px;min-height:0}.dock{padding-top:28px}.dock::before{height:18px;background-size:auto 18px}.opp b{margin-top:3px}}
+@media (min-width:700px) and (min-height:700px){body{font-size:18px}.opp{flex-basis:250px}.opp b{font-size:21px}.opp:nth-child(2) b{font-size:25px}.opp:nth-child(3) b{font-size:18px}#msg{font-size:20px;padding:12px 18px;min-height:66px}#msg.du{padding-left:102px;background-size:72px auto,240px}#call{height:66px;min-width:222px}#call img{height:49px}header::after{height:52px;background-size:84px 52px}.dock{padding-top:46px}.dock::before{height:32px;background-size:auto 32px}#dirn{top:-36px;bottom:-36px}#dirn::before,#dirn::after{width:62px;height:24px;margin-left:-31px;background-size:52px auto,240px}.gr{grid-template-columns:repeat(6,minmax(0,1fr))}.gr i{padding-top:120%}#pass{font-size:18px;min-height:66px}.slate{font-size:20px;width:200px}.slate small{font-size:16px}#dl{font-size:17px}.say{font-size:18px;max-width:230px}.say img{height:58px}#wish{width:84px;height:84px;right:-40px;top:-36px}#wish img{width:58px;height:58px}#hand{max-width:1040px}.bar{max-width:940px}header>button{width:46px;height:46px;padding:9px;margin-left:9px}header svg{width:24px;height:24px}.in1{max-width:620px}#nm{font-size:36px}.tafel label{font-size:22px}.tafel .on1{font-size:16px}.links button{font-size:17px}}
+@media (min-width:700px) and (min-height:700px) and (max-height:800px){#msg{min-height:54px;padding-top:8px;padding-bottom:8px}#call{height:56px}#call img{height:42px}.bar{padding-top:12px;padding-bottom:12px;min-height:0}.dock{padding-top:38px}.dock::before{height:26px;background-size:auto 26px}#opps{padding-top:11px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -185,7 +194,7 @@ header svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;st
 <div id="app">
 
 <header>
-<h1 class="got"><button id="home" class="schild" aria-label="Tschau Sepp, zur Startseite">Tschau Sepp</button></h1>
+<h1 class="got"><button id="home" aria-label="Tschau Sepp, zur Startseite"><img alt="" src="bild/titel-klein.png" width="794" height="120"></button></h1>
 <button id="bList" aria-label="Bestenliste"><svg viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 01-8 0zM8 5H4.500c0 4 1.500 5.500 4 5.500M16 5h3.500c0 4-1.500 5.500-4 5.500M12 14v4M8.500 20h7"/></svg></button>
 <button id="snd" aria-label="Ton" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/><path class="off" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
 <button id="bRules" aria-label="Spielregeln"><svg viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zM12 6v14"/></svg></button>
@@ -196,25 +205,25 @@ header svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;st
 
 <div id="mid">
 <div class="slate" id="slate" aria-label="Punktestand"></div>
-<div class="slot" id="pile"><svg id="dirn" viewBox="0 0 134 173" preserveAspectRatio="none" aria-hidden="true"><path d="M56 5l12 7-12 7zM78 154l-12 7 12 7z"/></svg><div id="wish"></div></div>
+<div class="slot" id="pile"><div id="dirn" aria-hidden="true"></div><div id="wish"></div></div>
 <button class="slot" id="deck" aria-label="Karte ziehen"><span id="dl">Stapel</span></button>
 </div>
 
-<div class="bar"><p id="msg" aria-live="polite">Karten werden verteilt.</p><button id="pass" hidden>Behalten</button><button id="call" class="got idle"><span>Tschau!</span><i></i></button></div>
+<div class="bar"><p id="msg" aria-live="polite">Karten werden verteilt.</p><button id="pass" hidden>Behalten</button><button id="call" class="idle" aria-label="Tschau rufen"><span></span><i></i></button></div>
 <div class="dock"><div id="hand" role="group" aria-label="Deine Karten"></div></div>
 
 <div id="cards"></div>
 <div id="ask" role="dialog" aria-label="Farbe wünschen"><div><p class="got">Was wünschst du?</p><section></section></div></div>
 </div>
 
-<div id="intro" class="open"><div class="in1"><div class="fan5" id="fan5" aria-hidden="true"></div><h2 class="got band" id="it" tabindex="-1"><span class="schild">Tschau Sepp</span></h2>
+<div id="intro" class="open"><div class="in1"><div class="fan5" id="fan5" aria-hidden="true"></div><h2 id="it" tabindex="-1"><img alt="Tschau Sepp" src="bild/titel.png" width="863" height="430"></h2>
 <form class="tafel" id="iform" autocomplete="off"><label for="nm">Wie heisst du?</label><input id="nm" maxlength="14" placeholder="Dein Name" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go">
 <label class="on1"><input type="checkbox" id="onl">In der öffentlichen Bestenliste mitmachen. Ein Spitzname reicht.</label>
 <button class="btn" id="go" type="submit">Spielen</button><button class="btn alt" id="neu" type="button" hidden>Neue Partie</button></form>
 <div class="links"><button id="iList">Bestenliste</button><button id="iSet">Einstellungen</button><button id="iRules">So gehts</button></div></div></div>
-<div class="modal" id="dList" role="dialog" aria-modal="true" aria-label="Bestenliste"><div class="dl"><h2 class="got" tabindex="-1">Bestenliste</h2><div class="seg" id="lw" role="group" aria-label="Wer"><button data-w="alle">Alle</button><button data-w="hier">Dieses Gerät</button></div><div class="seg" id="lk" role="group" aria-label="Was"><button data-k="runden">Runden</button><button data-k="partien">Partien</button><button data-k="serie">Serie</button></div><table id="lt"></table><p id="ln" role="status"></p><button class="btn" data-x>Schliessen</button><p class="klein">Online gespeichert werden nur dein Name und deine Siege. <button id="ldel">Meinen Eintrag löschen</button></p></div></div>
-<div class="modal" id="dRules" role="dialog" aria-modal="true" aria-label="Spielregeln"><div class="dl"><h2 class="got" tabindex="-1">So gehts</h2><p>Leg eine Karte mit gleicher Farbe oder gleichem Wert auf den Stapel. Tippe sie an oder wirf sie nach oben. Passt nichts, ziehst du eine Karte. Wer zuerst keine Karten mehr hat, gewinnt die Runde.</p><div id="rl"></div><h3>Tschau und Sepp</h3><p id="rc"></p><h3>Punkte</h3><p>Was du am Schluss noch in der Hand hast, kommt auf die Tafel: 6 bis 10 nach Wert, Ober 3, König 4, Ass 11, Under 20. Wer am wenigsten hat, wenn jemand das Limit erreicht, gewinnt die Partie.</p><h3>Die Karten</h3><p>Das Blatt stammt von einer Spielkartenfabrik in Hasle bei Burgdorf, um 1850. Quelle: gallica.bnf.fr / Bibliothèque nationale de France, über Wikimedia Commons, gemeinfrei. Für den Bildschirm aufgehellt und gereinigt.</p><button class="btn" data-x>Schliessen</button></div></div>
-<div class="modal" id="dSet" role="dialog" aria-modal="true" aria-label="Einstellungen"><div class="dl"><h2 class="got" tabindex="-1">Einstellungen</h2><h3>Hintergrund: <span id="gn"></span></h3><div class="gr" id="gr" role="group" aria-label="Hintergrund"></div><h3>Spiel</h3><div id="sl"></div><h3>Regelcode</h3><p>Damit am anderen Tisch genau gleich gespielt wird.</p><div class="code"><input id="code" aria-label="Regelcode" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="cp">Kopieren</button><button id="ld">Laden</button></div><p id="cm" role="status"></p><p>Neue Regeln gelten ab der nächsten Partie.</p><div class="duo"><button class="btn alt" data-x>Schliessen</button><button class="btn" id="ng">Neue Partie</button></div></div></div>
+<div class="modal" id="dList" role="dialog" aria-modal="true" aria-label="Bestenliste"><div class="dl"><img class="vig" alt="" src="bild/vig-liste.png" width="222" height="126"><h2 class="got" tabindex="-1">Bestenliste</h2><div class="seg" id="lw" role="group" aria-label="Wer"><button data-w="alle">Alle</button><button data-w="hier">Dieses Gerät</button></div><div class="seg" id="lk" role="group" aria-label="Was"><button data-k="runden">Runden</button><button data-k="partien">Partien</button><button data-k="serie">Serie</button></div><table id="lt"></table><p id="ln" role="status"></p><button class="btn" data-x>Schliessen</button><p class="klein">Online gespeichert werden nur dein Name und deine Siege. <button id="ldel">Meinen Eintrag löschen</button></p></div></div>
+<div class="modal" id="dRules" role="dialog" aria-modal="true" aria-label="Spielregeln"><div class="dl"><img class="vig" alt="" src="bild/vig-regeln.png" width="257" height="134"><h2 class="got" tabindex="-1">So gehts</h2><p>Leg eine Karte mit gleicher Farbe oder gleichem Wert auf den Stapel. Tippe sie an oder wirf sie nach oben. Passt nichts, ziehst du eine Karte. Wer zuerst keine Karten mehr hat, gewinnt die Runde.</p><div id="rl"></div><h3>Tschau und Sepp</h3><p id="rc"></p><h3>Punkte</h3><p>Was du am Schluss noch in der Hand hast, kommt auf die Tafel: 6 bis 10 nach Wert, Ober 3, König 4, Ass 11, Under 20. Wer am wenigsten hat, wenn jemand das Limit erreicht, gewinnt die Partie.</p><h3>Die Karten</h3><p>Das Blatt stammt von einer Spielkartenfabrik in Hasle bei Burgdorf, um 1850. Quelle: gallica.bnf.fr / Bibliothèque nationale de France, über Wikimedia Commons, gemeinfrei. Für den Bildschirm aufgehellt und gereinigt.</p><h3>Tapeten und Buchstaben</h3><p>Tapeten und Bordüren sind echte Drucke, die meisten um 1850: Cooper Hewitt, Smithsonian Design Museum, New York, frei verwendbar (CC0). Titel, Zierrahmen, Hände und Bildchen stammen aus den «Proben der Haas’schen Giesserei in Basel», 1860: Universitätsbibliothek Basel, UBH AN VI 129, e-rara-94070, gemeinfrei.</p><button class="btn" data-x>Schliessen</button></div></div>
+<div class="modal" id="dSet" role="dialog" aria-modal="true" aria-label="Einstellungen"><div class="dl"><img class="vig" alt="" src="bild/vig-einst.png" width="276" height="140"><h2 class="got" tabindex="-1">Einstellungen</h2><h3>Hintergrund: <span id="gn"></span></h3><div class="gr" id="gr" role="group" aria-label="Hintergrund"></div><h3>Spiel</h3><div id="sl"></div><h3>Regelcode</h3><p>Damit am anderen Tisch genau gleich gespielt wird.</p><div class="code"><input id="code" aria-label="Regelcode" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="cp">Kopieren</button><button id="ld">Laden</button></div><p id="cm" role="status"></p><p>Neue Regeln gelten ab der nächsten Partie.</p><div class="duo"><button class="btn alt" data-x>Schliessen</button><button class="btn" id="ng">Neue Partie</button></div></div></div>
 <div class="modal" id="dEnd" role="dialog" aria-modal="true" aria-label="Rundenende"><div class="dl"><div class="pic" id="ep"></div><h2 class="got" id="et" tabindex="-1"></h2><table id="eb"></table><p id="ez" role="status"></p><button class="btn" id="en">Nächste Runde</button></div></div>
 
 <script>
@@ -253,7 +262,7 @@ const F=[['start',[5,7]],['stack',[0,1]],['skip',[0,1]],['rev',[0,1]],['again',[
 const enc=r=>{let n=0;for(const[k,o]of F)n=n*o.length+Math.max(0,o.indexOf(r[k]));return'TS'+(n*37+n%31+40000).toString(36).toUpperCase()};
 const dec=s=>{const m=/^TS([0-9A-Z]{2,5})$/.exec(s.trim().toUpperCase());if(!m)return null;const v=parseInt(m[1],36)-40000,n=Math.floor(v/37);if(v<0||v%37!==n%31)return null;let x=n;const r={};for(const[k,o]of[...F].reverse()){r[k]=o[x%o.length];x=Math.floor(x/o.length)}return x?null:r};
 /*END*/
-const DEF={opp:2,lvl:1,tempo:1,hint:1,snd:1,start:7,stack:1,skip:1,rev:1,again:1,uu:0,pd:1,after:0,pt:2,ps:4,limit:100,deck:1,tag:1,netz:1,bg:'stern'};
+const DEF={opp:2,lvl:1,tempo:1,hint:1,snd:1,start:7,stack:1,skip:1,rev:1,again:1,uu:0,pd:1,after:0,pt:2,ps:4,limit:100,deck:1,tag:1,netz:1,bg:'spalier'};
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 let R={...DEF,...get('ts-set')};
 /* ---------- Kartengrafik: historisches Blatt (Bilder) oder eigene Zeichnungen ---------- */
@@ -293,20 +302,11 @@ const BACK=uri(svg(`<rect width="100" height="150" fill="#a81d2b"/><rect x="6" y
 const face=id=>R.deck?`<div class="face"><img alt="" src="karten/${id}.jpg"><span class="tag">${RK[rk(id)]}${symImg(su(id))}</span></div>`:`<div class="face"><img alt="" src="${uri(art(id))}"><span class="ix" style="color:${COL[su(id)]}">${RK[rk(id)]}</span><span class="ix b" style="color:${COL[su(id)]}">${RK[rk(id)]}</span></div>`;
 const rueck=()=>`<div class="back"><img alt="" src="${R.deck?'karten/rueckseite.jpg':BACK}"></div>`;
 const root=document.documentElement;
-/* ---------- Hintergründe: Muster in den Farben des alten Blatts ---------- */
-const kachel=(w,hh,b)=>`url("${uri(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${hh}">${b}</svg>`)}")`;
-const STERN=(x,y,k,c)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="${c}">${rot(6,'<path d="M-.900-3.200L-2-10.500Q0-12.500 2-10.500L.900-3.200Q0-2.400-.900-3.200z"/>')}</g>`;
-const schraff=(w,ys,c)=>`<g fill="none" stroke="${c}" stroke-linecap="round">${ys.map(([y,s,a,b])=>`<path stroke-width="${s}" d="M${a} ${y}Q${(a+b)/2} ${y+1.6} ${b} ${y}"/>`).join('')}</g>`;
-const diele=(y,o)=>`<rect y="${y}" width="360" height="72" fill="${o?'#bd7f45':'#c68a4e'}"/><g fill="none" stroke="#5b3517" stroke-width="1.300" opacity=".5"><path d="M0 ${y+13}Q90 ${y+7} 180 ${y+13}T360 ${y+13}M0 ${y+58}Q90 ${y+64} 180 ${y+58}T360 ${y+58}M${o} ${y+36}q28-15 56 0-28 15-56 0zM${o+13} ${y+36}q15-7 30 0-15 7-30 0zM0 ${y+36}H${o-26}M${o+82} ${y+36}H360M0 ${y+25}Q${o/2} ${y+27} ${o-14} ${y+22}T${o+70} ${y+22} 360 ${y+25}M0 ${y+47}Q${o/2} ${y+45} ${o-14} ${y+50}T${o+70} ${y+50} 360 ${y+47}"/></g><path d="M0 ${y+71}H360M${o?290:120} ${y}v72" stroke="#3b2413" stroke-width="2"/>`;
-const BG={
- stern:['Kartenrücken','#c99a5b',72,72,STERN(18,18,1.15,'#a26f38')+STERN(54,54,1.15,'#a26f38')+'<circle cx="54" cy="18" r="2.600" fill="#a26f38"/><circle cx="18" cy="54" r="2.600" fill="#a26f38"/>'],
- blau:['Edelweiss','#3a6399',72,72,`<g fill="#f8eed8" opacity=".13"><rect x="8" width="2" height="72"/><rect x="26" width="2" height="72"/><rect x="44" width="2" height="72"/><rect x="62" width="2" height="72"/></g><g transform="translate(18 18)">${EDEL(.62,.62)}</g><g transform="translate(54 54)">${EDEL(.62,.62)}</g>`],
- holz:['Beizentisch','#c68a4e',360,144,diele(0,210)+diele(72,90)],
- gruen:['Jassteppich','#2a6753',56,56,`<rect width="56" height="56" fill="#2a6753"/><path d="M28 0L56 28 28 56 0 28z" fill="none" stroke="#17483a" stroke-width="2"/><path d="M28 7L49 28 28 49 7 28z" fill="none" stroke="#f8eed8" stroke-width="1" opacity=".22"/>${STERN(28,28,.62,'#dcb83f')}${[[0,0],[56,0],[0,56],[56,56]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#dcb83f"/>`).join('')}`],
- rot:['Tischtuch','#efe0c4',64,64,'<rect width="64" height="64" fill="#efe0c4"/><g fill="#b8402a"><rect width="32" height="64" opacity=".58"/><rect width="64" height="32" opacity=".58"/></g><g stroke="#7d2415" stroke-width="1" opacity=".28"><path d="M0 4H32M0 8H32M0 12H32M0 16H32M0 20H32M0 24H32M0 28H32"/></g>']};
-const muster=(k,g=1)=>`${kachel(BG[k][2],BG[k][3],BG[k][4])} 0 0/${BG[k][2]*g}px ${BG[k][3]*g}px ${BG[k][1]}`;
-root.style.setProperty('--strich',kachel(170,36,schraff(170,[[4,1.4,0,150],[9,1,20,170],[14,1.4,0,96],[14,1.2,112,170],[19,1,8,160],[24,1.4,0,128],[24,1,142,170],[29,1,30,170],[34,1.2,0,110]],'rgba(42,33,28,.42)')));
-function grund(){if(!BG[R.bg])R.bg='stern';$('gn').textContent=BG[R.bg][0];root.dataset.bg=R.bg;root.style.setProperty('--weave',muster(R.bg));document.querySelector('meta[name=theme-color]').content=R.bg==='blau'?'#b8452f':'#35608f'}
+/* ---------- Hintergründe: Tapeten um 1850 (Cooper Hewitt, CC0), Quellen in README ---------- */
+const BG={spalier:['Rosenspalier',250,'#a3a18a'],lilien:['Lilien',190,'#c39a55'],streu:['Streublumen',220,'#41322b'],streifen:['Streifen',220,'#a2a2ad'],schloss:['Schlösser',250,'#d8cfae'],stern:['Kartenrücken',72,'#c99a5b']};
+const STERN=(x,y)=>`<g transform="translate(${x} ${y}) scale(1.15)" fill="#a26f38">${rot(6,'<path d="M-.900-3.200L-2-10.500Q0-12.500 2-10.500L.900-3.200Q0-2.400-.900-3.200z"/>')}</g>`;
+const muster=(k,g=1)=>`url("${k==='stern'?uri(`<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72">${STERN(18,18)}${STERN(54,54)}<g fill="#a26f38"><circle cx="54" cy="18" r="2.600"/><circle cx="18" cy="54" r="2.600"/></g></svg>`):`bild/tapete-${k}.jpg`}") 0 0/${BG[k][1]*g}px ${BG[k][2]}`;
+function grund(){if(!BG[R.bg])R.bg='spalier';$('gn').textContent=BG[R.bg][0];root.dataset.bg=R.bg;root.style.setProperty('--weave',muster(R.bg));document.querySelector('meta[name=theme-color]').content=R.bg==='lilien'||R.bg==='schloss'?'#2f6b35':'#97242a'}
 
 /* ---------- Gegner ---------- */
 const mouths=(y,x=50)=>`<g fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"><path class="m m1" d="M${x-5} ${y}q5 3 10 0"/><path class="m m2" d="M${x-7} ${y-1}q7 10 14 0z" fill="#8c1f2a"/><path class="m m3" d="M${x-6} ${y+3}q6-6 12 0"/></g>`;
@@ -338,7 +338,7 @@ const who=p=>p?BOT[p-1].n:'Du',nameT=p=>p?BOT[p-1].n:esc(ME||'Du'),say=t=>$('msg
 class Stop extends Error{}
 const nap=(ms,raw)=>{const g=gen;return new Promise((ok,no)=>setTimeout(()=>g===gen?ok():no(new Stop),raw?ms:ms*[1.4,1,.6][R.tempo]))};
 
-function size(){const w=innerWidth,h=innerHeight;root.style.setProperty('--cw',Math.round(Math.max(56,Math.min(w*.215,h*(h<=520?.155:h>700&&w>700?.128:.118),156)))+'px');const V=(k,v)=>root.style.setProperty(k,Math.round(v)+'px');const q=h<=520&&w>=560,t=w>=700&&h>=700;V('--av',q?Math.min(h*.18,w*.105-20):Math.max(74,Math.min(h*.14,170)));V('--sl',q?112:Math.max(96,Math.min(w*.3,160)));V('--fw',q?Math.min(w*.125,h*.42):t?Math.min(w*.26,h*.25):Math.min(w*.33,h*.24));V('--ft',q?Math.min(w*.125,h*.42)*.2:t?56:Math.min(46,w*.088));V('--ht',q?17:t?27:Math.max(12.5,Math.min(22,(w-190)/10.4)));V('--g',q?26:Math.max(14,Math.min(w*.066,58)))}
+function size(){const w=innerWidth,h=innerHeight;root.style.setProperty('--cw',Math.round(Math.max(56,Math.min(w*.215,h*(h<=520?.155:h>700&&w>700?.128:.118),156)))+'px');const V=(k,v)=>root.style.setProperty(k,Math.round(v)+'px');const q=h<=520&&w>=560,t=w>=700&&h>=700;V('--av',q?Math.min(h*.18,w*.105-20):Math.max(74,Math.min(h*.14,170)));V('--sl',q?112:Math.max(96,Math.min(w*.3,160)));V('--fw',q?Math.min(w*.125,h*.42):t?Math.min(w*.26,h*.25):Math.min(w*.31,h*.23));V('--ft',q?Math.min(w*.125,h*.42)*2.1:t?Math.min(500,h*.5):Math.min(360,w*.84,h*.5));V('--ht',q?190:t?300:Math.max(126,Math.min(230,w-190)));V('--g',q?26:Math.max(14,Math.min(w*.066,58)))}
 function at(id,x,y,r,s,z,dn){const e=el[id];e.style.zIndex=e._fly?900:z;e.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`;e.classList.toggle('dn',!!dn)}
 function lay(){if(!S)return;const o=app.getBoundingClientRect(),cw=$('deck').offsetWidth,ch=$('deck').offsetHeight,q=e=>{const b=e.getBoundingClientRect();return[b.left-o.left,b.top-o.top,b.width,b.height]};
  const mine=S.hands[0],n=mine.length,W=$('hand').offsetWidth;let step=n>1?Math.min(cw*.8,(W-cw)/(n-1)):0;const two=n>1&&step<cw*.36,per=two?Math.ceil(n/2):n;if(two)step=Math.min(cw*.8,(W-cw)/(per-1));
@@ -358,11 +358,12 @@ function hud(){$('slate').innerHTML=`<small>bis ${S.r.limit}</small>`+S.tot.map(
  $('dirn').style.display=S.n>2?'':'none';$('dirn').classList.toggle('rev',S.dir<0);
  const my=waiting&&S.turn===0;$('dl').textContent=S.pend?(my?`Nimm ${S.pend}`:`+${S.pend}`):my&&drawn==null?'Ziehen':'Stapel';$('deck').classList.toggle('go',!!(my&&drawn==null&&!E.can(S,0).length));
  $('pass').hidden=!(my&&drawn!=null);$('call').hidden=!$('pass').hidden;
- const h=S.hands[0].length,c=$('call');c.firstChild.textContent=win?win.w:h===1?'Sepp!':'Tschau!';c.className='got'+(win?' live':armed?' armed':my&&(h===1||h===2)?'':' idle')}
-function seats(){$('opps').innerHTML=BOT.slice(0,S.n-1).map((b,i)=>`<button class="opp" id="o${i+1}" data-m="ok">${b.f}<div class="fan"></div><b class="schild">${b.n}</b><span class="say"></span></button>`).join('');
+ const h=S.hands[0].length,c=$('call');const w=win?win.w:h===1?'Sepp!':'Tschau!';if(c.dataset.w!==w){c.dataset.w=w;c.firstChild.innerHTML=ruf(w);c.setAttribute('aria-label',w+' rufen')}c.className=win?'live':armed?'armed':my&&(h===1||h===2)?'':'idle';$('msg').className=my||win?'du':''}
+function seats(){$('opps').innerHTML=BOT.slice(0,S.n-1).map((b,i)=>`<button class="opp" id="o${i+1}" data-m="ok">${b.f}<div class="fan"></div><b>${b.n}</b><span class="say"></span></button>`).join('');
  document.querySelectorAll('.opp').forEach((o,i)=>o.onclick=()=>catcher&&catcher(i+1))}
 function mood(p,m){if(p)$('o'+p).dataset.m=m}
-function talk(p,t,big){if(!p)return;const b=$('o'+p).querySelector('.say');b.textContent=t;b.className='say show'+(big?' big':'');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('show'),big?1700:2000)}
+const ruf=w=>`<img alt="${w}" src="bild/ruf-${w[0]==='T'?'tschau':'sepp'}.png">`;
+function talk(p,t,big){if(!p)return;const b=$('o'+p).querySelector('.say');if(big)b.innerHTML=ruf(t);else b.textContent=t;b.className='say show'+(big?' big':'');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('show'),big?1700:2000)}
 
 /* ---------- Ton ---------- */
 let AC=null;const unlock=()=>{try{const A=window.AudioContext||window.webkitAudioContext;if(!AC&&A)AC=new A();if(AC)AC.resume()}catch{}};['touchend','mousedown','keydown'].forEach(t=>addEventListener(t,unlock,true));
@@ -454,7 +455,7 @@ for(const d of['dRules','dSet'])$(d).addEventListener('click',e=>{if(e.target===
 
 const YN=[[0,'Nein'],[1,'Ja']],OPT=[['opp','Gegner','',[[1,'1'],[2,'2'],[3,'3']]],['lvl','Gegner spielen','',[[0,'Locker'],[1,'Stark']]],['tempo','Tempo','Auch für die Zeit zum Rufen',[[0,'Ruhig'],[1,'Normal'],[2,'Zackig']]],['hint','Passende Karten zeigen','',YN],['deck','Kartenbild','',[[1,'Um 1850'],[0,'Gezeichnet']]],['tag','Zahl in der Ecke','Nur auf deinen alten Karten',YN],
  ['start','Karten zu Beginn','',[[5,'5'],[7,'7']]],['stack','7 auf 7 legen','Die Strafe wandert weiter und wächst',YN],['after','Nach der Strafe noch legen','Sonst ist der Zug vorbei',YN],['skip','8 setzt aus','',YN],['rev','Banner dreht die Richtung','Ab drei Spielern',YN],['again','Ass spielt nochmals','',YN],['uu','Under auf Under','',YN],['pd','Gezogene Karte gleich legen','',YN],['pt','«Tschau» vergessen','Strafkarten',[[1,'1'],[2,'2']]],['ps','«Sepp» vergessen','Strafkarten',[[2,'2'],[4,'4']]],['limit','Partie bis','Punkte',[[50,'50'],[100,'100'],[200,'200']]]];
-function form(){$('gr').innerHTML=Object.keys(BG).map(k=>`<button data-bg="${k}" aria-label="${BG[k][0]}" aria-pressed="${R.bg===k}"><i style='background:${muster(k,k==='holz'?.4:.6)}'></i></button>`).join('');
+function form(){$('gr').innerHTML=Object.keys(BG).map(k=>`<button data-bg="${k}" aria-label="${BG[k][0]}" aria-pressed="${R.bg===k}"><i style='background:${muster(k,.5)}'></i></button>`).join('');
  $('sl').innerHTML=OPT.map(([k,t,h,o])=>`${k==='start'?'<h3>Hausregeln</h3>':''}<div class="row"><span>${t}${h?`<small>${h}</small>`:''}</span><div class="seg" role="group" aria-label="${t}">${o.map(([v,l])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${R[k]===v}">${l}</button>`).join('')}</div></div>`).join('');$('code').value=enc(R)}
 $('gr').onclick=e=>{const b=e.target.closest('button');if(!b)return;R.bg=b.dataset.bg;put('ts-set',R);grund();$('gr').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
 $('sl').onclick=e=>{const b=e.target.closest('button');if(!b)return;R[b.dataset.k]=+b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('code').value=enc(R);$('cm').textContent='';put('ts-set',R);if(b.dataset.k==='deck'||b.dataset.k==='tag')skin();lay()};
