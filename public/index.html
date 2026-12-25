@@ -262,7 +262,7 @@ const F=[['start',[5,7]],['stack',[0,1]],['skip',[0,1]],['rev',[0,1]],['again',[
 const enc=r=>{let n=0;for(const[k,o]of F)n=n*o.length+Math.max(0,o.indexOf(r[k]));return'TS'+(n*37+n%31+40000).toString(36).toUpperCase()};
 const dec=s=>{const m=/^TS([0-9A-Z]{2,5})$/.exec(s.trim().toUpperCase());if(!m)return null;const v=parseInt(m[1],36)-40000,n=Math.floor(v/37);if(v<0||v%37!==n%31)return null;let x=n;const r={};for(const[k,o]of[...F].reverse()){r[k]=o[x%o.length];x=Math.floor(x/o.length)}return x?null:r};
 /*END*/
-const DEF={opp:2,lvl:1,tempo:1,hint:1,snd:1,start:7,stack:1,skip:1,rev:1,again:1,uu:0,pd:1,after:0,pt:2,ps:4,limit:100,deck:1,tag:1,netz:1,bg:'spalier'};
+const DEF={opp:2,lvl:1,tempo:1,hint:1,snd:1,start:7,stack:1,skip:1,rev:1,again:1,uu:0,pd:1,after:0,pt:2,ps:4,limit:100,deck:1,tag:1,netz:1,tapete:'spalier'};
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 let R={...DEF,...get('ts-set')};
 /* ---------- Kartengrafik: historisches Blatt (Bilder) oder eigene Zeichnungen ---------- */
@@ -306,7 +306,7 @@ const root=document.documentElement;
 const BG={spalier:['Rosenspalier',250,'#a3a18a'],lilien:['Lilien',190,'#c39a55'],streu:['Streublumen',220,'#41322b'],streifen:['Streifen',220,'#a2a2ad'],schloss:['Schlösser',250,'#d8cfae'],stern:['Kartenrücken',72,'#c99a5b']};
 const STERN=(x,y)=>`<g transform="translate(${x} ${y}) scale(1.15)" fill="#a26f38">${rot(6,'<path d="M-.900-3.200L-2-10.500Q0-12.500 2-10.500L.900-3.200Q0-2.400-.900-3.200z"/>')}</g>`;
 const muster=(k,g=1)=>`url("${k==='stern'?uri(`<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72">${STERN(18,18)}${STERN(54,54)}<g fill="#a26f38"><circle cx="54" cy="18" r="2.600"/><circle cx="18" cy="54" r="2.600"/></g></svg>`):`bild/tapete-${k}.jpg`}") 0 0/${BG[k][1]*g}px ${BG[k][2]}`;
-function grund(){if(!BG[R.bg])R.bg='spalier';$('gn').textContent=BG[R.bg][0];root.dataset.bg=R.bg;root.style.setProperty('--weave',muster(R.bg));document.querySelector('meta[name=theme-color]').content=R.bg==='lilien'||R.bg==='schloss'?'#2f6b35':'#97242a'}
+function grund(){if(!BG[R.tapete])R.tapete='spalier';$('gn').textContent=BG[R.tapete][0];root.dataset.bg=R.tapete;root.style.setProperty('--weave',muster(R.tapete));document.querySelector('meta[name=theme-color]').content=R.tapete==='lilien'||R.tapete==='schloss'?'#2f6b35':'#97242a'}
 
 /* ---------- Gegner ---------- */
 const mouths=(y,x=50)=>`<g fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"><path class="m m1" d="M${x-5} ${y}q5 3 10 0"/><path class="m m2" d="M${x-7} ${y-1}q7 10 14 0z" fill="#8c1f2a"/><path class="m m3" d="M${x-6} ${y+3}q6-6 12 0"/></g>`;
@@ -455,9 +455,9 @@ for(const d of['dRules','dSet'])$(d).addEventListener('click',e=>{if(e.target===
 
 const YN=[[0,'Nein'],[1,'Ja']],OPT=[['opp','Gegner','',[[1,'1'],[2,'2'],[3,'3']]],['lvl','Gegner spielen','',[[0,'Locker'],[1,'Stark']]],['tempo','Tempo','Auch für die Zeit zum Rufen',[[0,'Ruhig'],[1,'Normal'],[2,'Zackig']]],['hint','Passende Karten zeigen','',YN],['deck','Kartenbild','',[[1,'Um 1850'],[0,'Gezeichnet']]],['tag','Zahl in der Ecke','Nur auf deinen alten Karten',YN],
  ['start','Karten zu Beginn','',[[5,'5'],[7,'7']]],['stack','7 auf 7 legen','Die Strafe wandert weiter und wächst',YN],['after','Nach der Strafe noch legen','Sonst ist der Zug vorbei',YN],['skip','8 setzt aus','',YN],['rev','Banner dreht die Richtung','Ab drei Spielern',YN],['again','Ass spielt nochmals','',YN],['uu','Under auf Under','',YN],['pd','Gezogene Karte gleich legen','',YN],['pt','«Tschau» vergessen','Strafkarten',[[1,'1'],[2,'2']]],['ps','«Sepp» vergessen','Strafkarten',[[2,'2'],[4,'4']]],['limit','Partie bis','Punkte',[[50,'50'],[100,'100'],[200,'200']]]];
-function form(){$('gr').innerHTML=Object.keys(BG).map(k=>`<button data-bg="${k}" aria-label="${BG[k][0]}" aria-pressed="${R.bg===k}"><i style='background:${muster(k,.5)}'></i></button>`).join('');
+function form(){$('gr').innerHTML=Object.keys(BG).map(k=>`<button data-bg="${k}" aria-label="${BG[k][0]}" aria-pressed="${R.tapete===k}"><i style='background:${muster(k,.5)}'></i></button>`).join('');
  $('sl').innerHTML=OPT.map(([k,t,h,o])=>`${k==='start'?'<h3>Hausregeln</h3>':''}<div class="row"><span>${t}${h?`<small>${h}</small>`:''}</span><div class="seg" role="group" aria-label="${t}">${o.map(([v,l])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${R[k]===v}">${l}</button>`).join('')}</div></div>`).join('');$('code').value=enc(R)}
-$('gr').onclick=e=>{const b=e.target.closest('button');if(!b)return;R.bg=b.dataset.bg;put('ts-set',R);grund();$('gr').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+$('gr').onclick=e=>{const b=e.target.closest('button');if(!b)return;R.tapete=b.dataset.bg;put('ts-set',R);grund();$('gr').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
 $('sl').onclick=e=>{const b=e.target.closest('button');if(!b)return;R[b.dataset.k]=+b.dataset.v;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('code').value=enc(R);$('cm').textContent='';put('ts-set',R);if(b.dataset.k==='deck'||b.dataset.k==='tag')skin();lay()};
 $('bSet').onclick=()=>{form();$('cm').textContent='';show('dSet')};
 $('cp').onclick=()=>{const c=$('code'),hand=()=>{c.focus();c.setSelectionRange(0,99);let ok=false;try{ok=document.execCommand('copy')}catch{}$('cm').textContent=ok?'Code kopiert.':'Code ist markiert, jetzt kopieren.'};c.value=enc(R);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(c.value).then(()=>$('cm').textContent='Code kopiert.',hand);else hand()};
