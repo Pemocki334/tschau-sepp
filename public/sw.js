@@ -1,7 +1,7 @@
 // Die Version setzt build.js aus dem Inhalt der Seite.
-const V='tschau-sepp-fefbbd33',FONTS='tschau-sepp-schriften',KARTEN='tschau-sepp-karten-1';
+const V='tschau-sepp-ca60eb6b',FONTS='tschau-sepp-schriften-2',KARTEN='tschau-sepp-karten-1';
 const FILES=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
-const BILDER=[...Array(36).keys()].map(i=>`karten/${i}.jpg`).concat('karten/rueckseite.jpg',[0,1,2,3].map(i=>`karten/farbe-${i}.png`));
+const BILDER=[...Array(36).keys()].map(i=>`karten/${i}.jpg`).concat('karten/rueckseite.jpg',[0,1,2,3].map(i=>`karten/farbe-${i}.png`),['koebi','fridolin','hansueli','koenig'].map(n=>`karten/kopf-${n}.jpg`));
 
 async function fonts(){
   const css=(await (await fetch('./')).text()).match(/https:\/\/fonts\.googleapis\.com\/css2[^"]+/)[0].replace(/&amp;/g,'&');
