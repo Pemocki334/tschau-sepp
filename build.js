@@ -10,5 +10,5 @@ rep('/*ENDE*/',"if('serviceWorker'in navigator)addEventListener('load',()=>navig
 fs.writeFileSync(OUT+'index.html',h);
 // Cache-Nummer aus dem Inhalt ableiten, damit installierte Apps neue Versionen laden
 const v=require('crypto').createHash('sha1').update(h).digest('hex').slice(0,8),sw=OUT+'sw.js';
-fs.writeFileSync(sw,fs.readFileSync(sw,'utf8').replace(/tschau-sepp-(?!schriften)[0-9a-f]+/,'tschau-sepp-'+v));
+fs.writeFileSync(sw,fs.readFileSync(sw,'utf8').replace(/(?<=V=')tschau-sepp-[0-9a-f]+/,'tschau-sepp-'+v));
 console.log('Version',v);
