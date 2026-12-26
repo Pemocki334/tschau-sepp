@@ -1,5 +1,5 @@
 // Die Version setzt build.js aus dem Inhalt der Seite.
-const V='tschau-sepp-fdd4fdef',FONTS='tschau-sepp-schriften-2',KARTEN='tschau-sepp-karten-2';
+const V='tschau-sepp-ceadb09f',FONTS='tschau-sepp-schriften-2',KARTEN='tschau-sepp-karten-2';
 const FILES=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 const BILDER=[...Array(36).keys()].map(i=>`karten/${i}.jpg`).concat('karten/rueckseite.jpg',[0,1,2,3].map(i=>`karten/farbe-${i}.png`),['koebi','fridolin','hansueli','koenig'].map(n=>`karten/kopf-${n}.jpg`),
   ['marke.png','marke-hell.png','hand.png','hand-l.png','rahmen.png','spitze.png','leiste.jpg','gruenband.jpg','papier.jpg','vig-einst.png','vig-regeln.png','vig-liste.png'].concat(['spalier','lilien','streu','streifen','schloss'].map(n=>`tapete-${n}.jpg`)).map(n=>'bild/'+n));
@@ -26,7 +26,7 @@ self.addEventListener('fetch',e=>{
   if(q.method!=='GET'||(hier&&u.pathname.startsWith('/api/')))return;
   // Seite: zuerst Netz, damit neue Versionen sofort ankommen; ohne Netz aus dem Speicher
   if(q.mode==='navigate'&&hier)return e.respondWith((async()=>{const c=await caches.open(V);
-    try{const r=await Promise.race([fetch(q),new Promise((_,no)=>setTimeout(no,3000))]);if(r.ok&&!r.redirected)await c.put('./',r.clone());return r}
+    try{const r=await Promise.race([fetch(q),new Promise((_,no)=>setTimeout(no,3000))]);if(r.ok&&!r.redirected&&u.pathname==='/')await c.put('./',r.clone());return r}
     catch(x){return (await c.match('./'))||fetch(q)}})());
   if(hier)return e.respondWith(caches.match(q).then(r=>r||fetch(q)));
   if(/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname))e.respondWith((async()=>{const c=await caches.open(FONTS),m=await c.match(q.url);if(m)return m;
