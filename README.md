@@ -4,7 +4,7 @@ Schweizer Kartenspiel als Web-App, live auf https://tschausepp.ch
 
 - `src/index.html`: das ganze Spiel (Regeln, Gegner, Oberfläche, Startseite, Bestenliste)
 - `build.js`: baut daraus die Web-App in `public/` (Vollbild, Offline-Modus, Version)
-- `public/`: das, was Cloudflare ausliefert, `public/karten/`: Kartenbilder, `public/bild/`: Tapeten, Titelbuchstaben, Rahmen, Bildchen
+- `public/`: das, was Cloudflare ausliefert, `public/karten/`: Kartenbilder, `public/bild/`: Tapeten, Schriftzug, Rahmen, Bildchen
 - `worker/index.js`: Online-Bestenliste (`/api/`), gespeichert in einem Durable Object mit SQLite
 - `test/sim.js`: spielt 20'000 Runden durch, `test/lint.js`: prüft auf Kompatibilität mit iOS 12, `test/worker.mjs`: prüft die Bestenliste
 
@@ -33,11 +33,11 @@ Alle aus der Sammlung von Cooper Hewitt, Smithsonian Design Museum, New York, do
 | leiste.jpg | 1959-160-59 | um 1850, Frankreich |
 | gruenband.jpg | 1959-160-42 | um 1850, Frankreich |
 
-## Titelbuchstaben, Rahmen, Hände, Bildchen, Papier
+## Rahmen, Hände, Bildchen, Papier
 
 «Proben der Haas'schen Giesserei in Basel», Druck von Otto Stuckert, Basel 1860. Universitätsbibliothek Basel, UBH AN VI 129,
-https://doi.org/10.3931/e-rara-94070, Public Domain Mark. Buchstaben einzeln ausgeschnitten und auf getöntes Papier gesetzt.
+https://doi.org/10.3931/e-rara-94070, Public Domain Mark.
 
 ## Schriften
 
-Über Google Fonts (Open Font License): Besley (nach der Clarendon von 1845), Abril Fatface, UnifrakturMaguntia.
+Über Google Fonts (Open Font License): Besley (nach der Clarendon von 1845), Abril Fatface (auch der Schriftzug), UnifrakturMaguntia.

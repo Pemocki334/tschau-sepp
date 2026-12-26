@@ -18,7 +18,7 @@
 <link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Besley:ital,wght@0,500;0,700;0,900;1,500;1,700&family=UnifrakturMaguntia&display=swap">
 <style>
 :root{color-scheme:light;--ink:#2a211c;--paper:#f4e7d0;--rot:#b0402e;--blau:#35566f;--gelb:#dcb462;--gruen:#2f6b45;--slate:#2c3336;--chalk:#f6f0e0;--rahmen:#a8743d;--nacht:linear-gradient(rgba(34,22,12,.09),rgba(34,22,12,.09));--zettel:url(bild/papier.jpg) 0 0/240px var(--paper);--schatten:0 0 0 1px rgba(42,33,28,.35),1px 3px 5px rgba(20,12,8,.5);--kopf:#97242a;--dock:url(bild/tapete-streu.jpg) 0 0/220px #41322b;--cw:78px;--ch:calc(var(--cw)*1.56)}
-[data-bg=lilien],[data-bg=schloss]{--kopf:url(bild/gruenband.jpg) 50% 100%/auto 56px #2f6b35}
+[data-bg=lilien],[data-bg=schloss]{--kopf:linear-gradient(90deg,#326f38 72%,rgba(50,111,56,0)) 0 55%/calc(var(--ht,200px) + 70px) 62% no-repeat,url(bild/gruenband.jpg) 100% 100%/auto 100% #2f6b35}
 [data-bg=streu]{--dock:url(bild/tapete-lilien.jpg) 0 0/190px #c39a55}
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#e6d8bd;--nacht:linear-gradient(rgba(16,12,20,.52),rgba(16,12,20,.52));--zettel:linear-gradient(rgba(60,40,20,.14),rgba(60,40,20,.14)),url(bild/papier.jpg) 0 0/240px var(--paper)}}
 *{box-sizing:border-box;min-width:0}
@@ -56,7 +56,7 @@ header svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;st
 @keyframes nein{20%{transform:rotate(-9deg)}45%{transform:rotate(8deg)}70%{transform:rotate(-5deg)}}@keyframes hopp{50%{transform:translateY(-11px)}}
 .say{position:absolute;top:100%;left:50%;margin-top:7px;background:var(--zettel);box-shadow:var(--schatten);font-weight:700;font-size:15px;padding:7px 11px 8px;z-index:2000;opacity:0;transform:translateX(-50%) scale(.7);transition:.16s;pointer-events:none;text-align:center;width:max-content;max-width:140px;line-height:1.2}
 .say::before{content:"";position:absolute;top:-6px;left:calc(50% - 6px);width:12px;height:12px;background:var(--paper);transform:rotate(45deg)}
-.say.big{background:none;box-shadow:none;padding:0;max-width:none}.say.big::before{display:none}.say img{display:block;height:33px;width:auto}
+.say.big{z-index:2001;--f:rgba(168,52,38,.92);font-family:'Abril Fatface',Besley,serif;font-weight:400;font-size:27px;line-height:1;padding:8px 14px 11px;max-width:none;white-space:nowrap;color:#fbf1dc;background:linear-gradient(var(--f),var(--f)),var(--zettel)}.say.big::before{background:#ab3a2b}
 .say.show{opacity:1;transform:translateX(-50%) rotate(-1.5deg)}
 
 #mid{display:flex;align-items:center;justify-content:center;padding:4px max(12px,env(safe-area-inset-right)) 4px max(12px,env(safe-area-inset-left))}#mid>*+*{margin-left:var(--g,20px)}
@@ -81,14 +81,14 @@ header svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;st
 
 .bar{width:100%;max-width:900px;margin:auto;display:flex;align-items:center;padding:16px max(16px,env(safe-area-inset-right)) 14px max(14px,env(safe-area-inset-left));min-height:78px}
 #msg{flex:1;margin:0;background:var(--zettel);box-shadow:var(--schatten);font-weight:700;font-size:15px;line-height:1.25;padding:8px 13px 9px;min-height:50px;display:flex;align-items:center;transform:rotate(-.4deg)}
+#msg.lang{font-size:13.5px;line-height:1.2}
 #msg.du{padding-left:67px;background:url(bild/hand.png) 10px 50%/48px auto no-repeat,var(--zettel)}
 #pass{--f:rgba(47,86,115,.92);margin-left:12px;flex:none;font-weight:700;min-height:50px;padding:0 16px}
 #pass[hidden],#call[hidden]{display:none}
-#call{position:relative;margin-left:12px;flex:none;min-width:148px;height:50px;background:var(--zettel);box-shadow:var(--schatten);transform:rotate(.6deg);transition:transform .1s}
-#call img{display:block;margin:auto;height:33px;width:auto;pointer-events:none}
+#call{--f:rgba(168,52,38,.92);position:relative;margin-left:12px;flex:none;min-width:134px;height:50px;padding:0 14px 3px;font:400 26px/1 'Abril Fatface',Besley,serif;color:#fbf1dc;background:linear-gradient(var(--f),var(--f)),var(--zettel);box-shadow:var(--schatten),inset 0 0 0 4px var(--f),inset 0 0 0 5px rgba(251,241,220,.75);transition:transform .1s}
 #call:active{transform:scale(.95)}
-#call.idle img{opacity:.33;filter:grayscale(1)}
-#call.armed img{filter:drop-shadow(0 0 5px #ffd44a) drop-shadow(0 0 2px #ffd44a)}
+#call.idle{color:rgba(42,33,28,.38);background:var(--zettel);box-shadow:var(--schatten)}
+#call.armed{--f:rgba(38,98,62,.94)}
 #call i{position:absolute;left:4px;right:4px;bottom:0;height:7px;background:#e8bd58;box-shadow:0 0 0 1px var(--ink);transform-origin:left;display:none}
 #call.live{animation:wob .28s infinite alternate}
 #call.live i{display:block;animation:run var(--t) linear forwards}
@@ -133,8 +133,8 @@ header svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;st
 .fan5{position:relative;height:calc(var(--fw)*1.6);width:var(--fw);margin:0 auto}
 .fan5 img{position:absolute;left:0;top:0;width:var(--fw);height:calc(var(--fw)*1.56);border-radius:calc(var(--fw)*.085);box-shadow:0 0 0 1.5px var(--ink),0 4px 9px rgba(20,12,8,.4);transform-origin:50% 118%;transform:rotate(var(--r));animation:auf .8s cubic-bezier(.2,.9,.3,1.15) backwards}
 @keyframes auf{from{transform:rotate(0deg) translateY(26%);opacity:0}}
-#intro h2{position:relative;z-index:2;margin:-60px 0 12px;line-height:0}#intro h2:focus{outline:none}#it img{width:var(--ft,320px);margin:auto}
-.tafel{background:var(--zettel);box-shadow:var(--schatten);padding:2px 6px 6px;text-align:left}
+#it{margin:2px 0 12px;padding-bottom:9px;border-bottom:4px double var(--ink);line-height:0}#it:focus{outline:none}#it img{width:100%;max-width:var(--ft,320px);margin:auto}
+.tafel{position:relative;margin-top:calc(var(--fw)*-.14);background:var(--zettel);box-shadow:var(--schatten);padding:0 6px 6px;text-align:left}
 .tafel label{display:block;font-size:18px;font-style:italic}
 #nm{display:block;width:100%;background:none;border:0;border-bottom:2px dashed rgba(42,33,28,.6);color:inherit;font:italic 700 28px/1.2 Besley,Georgia,serif;padding:5px 2px 7px;border-radius:0;-webkit-appearance:none;outline:none;-webkit-user-select:text;user-select:text}
 #nm::placeholder{color:rgba(42,33,28,.4);font-weight:500}#nm:focus{border-bottom-color:var(--rot);border-bottom-style:solid}
@@ -142,7 +142,7 @@ header svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;st
 .tafel .on1 input{width:24px;height:24px;margin:0 12px 0 2px;flex:none}
 .tafel .btn+.btn{margin-top:13px}
 .links{display:flex;justify-content:center;flex-wrap:wrap;margin:12px -4px 0}
-.links button{min-height:44px;padding:0 13px;margin:4px;font-weight:700;font-size:15px;background:var(--zettel);box-shadow:var(--schatten)}.links button:nth-child(1){transform:rotate(-1.5deg)}.links button:nth-child(3){transform:rotate(1.2deg)}
+.links button{min-height:44px;padding:0 10px;margin:4px 3px;font-weight:700;font-size:14.5px;white-space:nowrap;background:var(--zettel);box-shadow:var(--schatten)}.links button:nth-child(1){transform:rotate(-1.5deg)}.links button:nth-child(3){transform:rotate(1.2deg)}
 
 #dList>.dl,#dEnd>.dl{border-width:12px;border-radius:6px}
 #dList .seg{border-color:var(--chalk);margin-bottom:10px}#dList .seg button{flex:1 1 0;padding:0 4px}#dList .seg button[aria-pressed=true]{background:var(--chalk);color:var(--slate)}
@@ -179,14 +179,53 @@ header svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;st
 #ez{min-height:24px;margin-top:-6px}
 #dEnd .m{display:none}#dEnd .m2{display:inline}
 
-@media (max-height:600px),(min-width:700px) and (max-height:800px){#dirn::before{display:none}}
+@media (max-height:600px) and (max-width:699px){#dirn::before{display:none}}[data-lage=flach] #dirn::before{display:none}
 @media (max-width:699px){.opp:first-child:nth-last-child(3) .say{left:62%}}
 @media (max-width:410px){header>button{width:38px;height:38px;padding:6px;margin-left:3px}}
-@media (max-height:520px) and (min-width:560px){#app{grid-template:auto minmax(0,1fr) auto/minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,.85fr)}header,.dock{grid-column:1/-1}header{padding-top:max(3px,env(safe-area-inset-top));padding-bottom:3px}header::after{height:26px;background-size:42px 26px}.bar{flex-direction:column;justify-content:center;padding:4px max(14px,env(safe-area-inset-right)) 4px 4px}#msg{flex:none;width:100%;justify-content:center;text-align:center;min-height:0}.bar button{margin:10px 0 0!important}.dock{padding-top:24px;padding-bottom:8px}.dock::before{height:16px;background-size:auto 16px}#opps{align-items:center;padding-top:0}.opp{margin:0 7px;flex:0 1 auto}.opp .fan{width:calc(var(--av) + 12px)}.opp b{font-size:12px;padding:2px 8px 3px}.say img{height:23px}.opp:nth-child(2) b{font-size:14px}.opp:nth-child(3) b{font-size:11px}.slate{font-size:13px}#deck #dl{font-size:12px}
- .in1{position:relative;max-width:900px;display:flex;align-items:center;padding-top:10px}.in1>*{flex:1 1 0;margin:0 10px}.fan5{flex:none;margin:0 calc(var(--fw)*.75) 54px}#intro h2{position:absolute;left:18px;bottom:2px;width:calc(var(--fw)*2.5);margin:0}.links{flex-direction:column;flex:0 1 150px;margin:0}}
-@media (max-height:600px) and (max-width:559px){#opps{padding-top:11px}.slate{font-size:13px;line-height:1.35;padding:4px 8px 5px}.bar{padding-top:9px;padding-bottom:11px;min-height:0}.dock{padding-top:28px}.dock::before{height:18px;background-size:auto 18px}.opp b{margin-top:3px}}
-@media (min-width:700px) and (min-height:700px){body{font-size:18px}.opp{flex-basis:250px}.opp b{font-size:21px}.opp:nth-child(2) b{font-size:25px}.opp:nth-child(3) b{font-size:18px}#msg{font-size:20px;padding:12px 18px;min-height:66px}#msg.du{padding-left:102px;background-size:72px auto,240px}#call{height:66px;min-width:222px}#call img{height:49px}header::after{height:52px;background-size:84px 52px}.dock{padding-top:46px}.dock::before{height:32px;background-size:auto 32px}#dirn{top:-36px;bottom:-36px}#dirn::before,#dirn::after{width:62px;height:24px;margin-left:-31px;background-size:52px auto,240px}.gr{grid-template-columns:repeat(6,minmax(0,1fr))}.gr i{padding-top:120%}#pass{font-size:18px;min-height:66px}.slate{font-size:20px;width:200px}.slate small{font-size:16px}#dl{font-size:17px}.say{font-size:18px;max-width:230px}.say img{height:58px}#wish{width:84px;height:84px;right:-40px;top:-36px}#wish img{width:58px;height:58px}#hand{max-width:1040px}.bar{max-width:940px}header>button{width:46px;height:46px;padding:9px;margin-left:9px}header svg{width:24px;height:24px}.in1{max-width:620px}#nm{font-size:36px}.tafel label{font-size:22px}.tafel .on1{font-size:16px}.links button{font-size:17px}}
-@media (min-width:700px) and (min-height:700px) and (max-height:800px){#msg{min-height:54px;padding-top:8px;padding-bottom:8px}#call{height:56px}#call img{height:42px}.bar{padding-top:12px;padding-bottom:12px;min-height:0}.dock{padding-top:38px}.dock::before{height:26px;background-size:auto 26px}#opps{padding-top:11px}}
+@media (max-height:520px) and (min-width:560px){.say.big{font-size:20px;padding:6px 10px 8px}#call{font-size:22px;height:44px}#app{grid-template:auto minmax(0,1fr) auto/minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,.85fr)}header,.dock{grid-column:1/-1}header{padding-top:max(3px,env(safe-area-inset-top));padding-bottom:3px}header::after{height:26px;background-size:42px 26px}.bar{flex-direction:column;justify-content:center;padding:4px max(14px,env(safe-area-inset-right)) 4px 4px}#msg{flex:none;width:100%;justify-content:center;text-align:center;min-height:0}.bar button{margin:10px 0 0!important}.dock{padding-top:24px;padding-bottom:8px}.dock::before{height:16px;background-size:auto 16px}#opps{align-items:center;padding-top:0}.opp{margin:0 7px;flex:0 1 auto}.opp .fan{width:calc(var(--av) + 12px)}.opp b{font-size:12px;padding:2px 8px 3px}.opp:nth-child(2) b{font-size:14px}.opp:nth-child(3) b{font-size:11px}.slate{font-size:13px}#deck #dl{font-size:12px}
+ .in1{position:relative;max-width:900px;display:flex;align-items:center;padding-top:10px}.in1>*{flex:1 1 0;margin:0 10px}.fan5{flex:none;margin:0 calc(var(--fw)*.75)}.tafel{margin-top:0}#it{margin-bottom:6px;padding-bottom:5px}.links{flex-direction:column;flex:0 1 150px;margin:0}}
+@media (max-height:600px) and (max-width:559px){#opps{padding-top:11px}.slate{font-size:13px;line-height:1.35;padding:4px 8px 5px}.bar{padding-top:9px;padding-bottom:11px;min-height:0}.dock{padding-top:28px}.dock::before{height:18px;background-size:auto 18px}.opp b{margin-top:3px;font-size:14px;padding:2px 8px 3px}.opp:nth-child(2) b{font-size:16px}.opp:nth-child(3) b{font-size:12px}.say.big{font-size:22px;padding:6px 10px 9px}#call{min-width:112px;font-size:23px}}
+/* Tablet und Computer: alles wächst mit --k, die Masse rechnet size() */
+.gross body{font-size:calc(18px*var(--k))}
+.gross header{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:8px}.gross header>button{width:calc(48px*var(--k));height:calc(48px*var(--k));padding:calc(11px*var(--k));margin-left:10px}.gross header svg{width:100%;height:100%}
+.gross header::after{height:52px;background-size:84px 52px}
+.gross #opps{padding-top:14px}.gross .opp{flex:1 1 0;max-width:calc(var(--cw)*2.4)}.gross .opp .fan{height:calc(var(--ch)*.27)}
+.gross .opp b{font-size:calc(22px*var(--kn));padding:4px calc(13px*var(--kn)) 6px;margin-top:0;position:relative;top:2px}.gross .opp:nth-child(2) b{font-size:calc(27px*var(--kn))}.gross .opp:nth-child(3) b{font-size:calc(19px*var(--kn))}
+.gross .say{font-size:calc(19px*var(--k));max-width:calc(250px*var(--k));padding:10px 15px 12px}.gross .say.big{font-size:calc(46px*var(--k));padding:10px 22px 16px;max-width:none}
+.gross .slate{font-size:calc(21px*var(--k));padding:9px 14px 11px;border-width:9px}.gross .slate small{font-size:calc(17px*var(--k))}
+.gross #pile::before{top:-20px;right:-20px;bottom:-20px;left:-20px;border-width:18px;border-image-width:18px}
+.gross #dirn{top:-32px;bottom:-32px}.gross #dirn::before,.gross #dirn::after{width:66px;height:26px;margin-left:-33px;background-size:56px auto,240px}
+.gross #dl{font-size:calc(18px*var(--k));padding:4px 14px 6px}
+.gross #wish{width:88px;height:88px;right:-42px;top:-38px}.gross #wish img{width:60px;height:60px}
+.gross .bar{max-width:none;padding-top:12px;padding-bottom:12px}
+.gross #msg{font-size:calc(21px*var(--k));padding:8px 18px 10px;min-height:calc(62px*var(--k))}.gross #msg.du{padding-left:110px;background-size:78px auto,240px}
+.gross #call{font-size:calc(38px*var(--k));height:calc(64px*var(--k));min-width:calc(204px*var(--k));padding-bottom:6px}.gross #pass{font-size:calc(20px*var(--k));min-height:calc(62px*var(--k));padding:0 24px}
+.gross .dock{padding:42px 20px max(12px,env(safe-area-inset-bottom))}.gross .dock::before{height:30px;background-size:auto 30px}.gross #hand{max-width:1300px}
+.gross .in1{max-width:calc(660px*var(--k))}
+.gross .tafel{padding:2px 16px 12px;border-width:30px;border-image-width:30px}.gross #it{padding-bottom:14px;margin-bottom:18px}
+.gross .tafel>label:not(.on1){font-size:calc(24px*var(--k))}.gross #nm{font-size:calc(38px*var(--k))}.gross .tafel .on1{font-size:calc(17px*var(--k));margin:16px 0 20px}.gross .tafel .on1 input{width:30px;height:30px;margin-right:16px}
+.gross .btn{font-size:calc(21px*var(--k));min-height:calc(62px*var(--k))}
+.gross .links{margin-top:20px}.gross .links button{font-size:calc(19px*var(--k));min-height:calc(54px*var(--k));padding:0 calc(20px*var(--k));margin:6px 8px}
+.gross .modal{padding:26px}.gross .modal>.dl{max-width:calc(680px*var(--k))}.gross #dRules>.dl,.gross #dSet>.dl{padding:14px 22px 20px}.gross #dList>.dl,.gross #dEnd>.dl{padding:30px 34px 34px}
+.gross .dl h2{font-size:calc(38px*var(--k))}.gross .dl h3{font-size:calc(22px*var(--k))}.gross .row{min-height:calc(62px*var(--k))}.gross .row span small{font-size:calc(15px*var(--k))}.gross .seg button{font-size:calc(17px*var(--k));min-height:calc(46px*var(--k));padding:0 calc(14px*var(--k))}
+.gross .gr{grid-template-columns:repeat(6,minmax(0,1fr))}.gross .gr i{padding-top:120%}
+.gross #lt{font-size:calc(22px*var(--k))}.gross #ln,.gross #dList .klein{font-size:calc(16px*var(--k))}.gross #dEnd table{font-size:calc(24px*var(--k))}.gross #dEnd .por{width:calc(170px*var(--k));height:calc(170px*var(--k))}.gross #dEnd td:first-child{max-width:260px}
+.gross #ask>div{max-width:calc(480px*var(--k))}.gross #ask p{font-size:calc(32px*var(--k))}.gross #ask img{width:calc(88px*var(--k));height:calc(88px*var(--k))}
+.gross .ru{--cw:78px;--ch:122px}.gross .ru .card{margin-right:22px}
+/* quer: Gegner links, Stapel in der Mitte, Tafel und Meldung rechts */
+[data-lage=quer] #app{grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr) auto auto var(--rc,240px)}
+[data-lage=quer] header,[data-lage=quer] .dock{grid-column:1/-1}[data-lage=quer] header{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:6px}[data-lage=quer] header>button{width:46px;height:46px;padding:11px}
+[data-lage=quer] #opps{grid-row:2/4;grid-column:1;align-items:center;padding:20px 0 0 max(14px,env(safe-area-inset-left))}[data-lage=quer] .opp .fan{width:90%;margin:0 auto}[data-lage=quer] .say{top:auto;bottom:calc(30px*var(--k))}[data-lage=quer] .say::before{display:none}[data-lage=quer] .opp:first-child .say{left:0;transform:scale(.7)}[data-lage=quer] .opp:first-child .say.show{transform:rotate(-1.5deg)}[data-lage=quer] .say.big{font-size:calc(38px*var(--k));padding:8px 16px 13px}
+[data-lage=quer] #mid{display:contents}[data-lage=quer] #mid>*+*{margin-left:0}
+[data-lage=quer] #pile,[data-lage=quer] #deck{grid-row:2/4;align-self:center;top:-7px}[data-lage=quer] #pile{grid-column:2;margin:0 48px 0 24px!important}[data-lage=quer] #deck{grid-column:3;margin:0 28px 0 0!important}
+[data-lage=quer] .slate{grid-row:2;grid-column:4;width:auto;margin:24px max(20px,env(safe-area-inset-right)) 0 0;align-self:center;font-size:calc(18px*var(--k));line-height:1.32;padding:5px 12px 7px;border-width:8px}[data-lage=quer] .slate small{font-size:calc(15px*var(--k))}
+[data-lage=quer] .bar{grid-row:3;grid-column:4;display:block;min-height:0;padding:8px max(20px,env(safe-area-inset-right)) 14px 0}
+[data-lage=quer] #msg,[data-lage=quer] #msg.du{padding:6px 12px 8px;font-size:calc(17.5px*var(--k));line-height:1.2;min-height:calc(56px*var(--k))}[data-lage=quer] #msg.du{padding-left:66px;background-position:10px 50%,0 0;background-size:48px auto,240px}
+.gross #msg.lang{font-size:calc(17px*var(--k))}[data-lage=quer] #msg.lang{font-size:calc(14.5px*var(--k))}
+[data-lage=quer] #call,[data-lage=quer] #pass{display:block;width:100%;min-width:0;margin:12px 0 0;height:calc(60px*var(--k));min-height:0}[data-lage=quer] #call[hidden],[data-lage=quer] #pass[hidden]{display:none}
+[data-lage=quer] #hand{max-width:1500px}[data-lage=quer] header::after{height:31px;background-size:50px 31px}
+[data-lage=quer] .in1{max-width:none;display:grid;grid-template-columns:auto minmax(0,calc(600px*var(--k)));align-items:center;justify-content:center}
+[data-lage=quer] .fan5{grid-row:1/3;margin:0 calc(var(--fw)*.96) 0 calc(var(--fw)*.88)}[data-lage=quer] .tafel{margin-top:0;align-self:end}[data-lage=quer] .links{align-self:start;flex-wrap:nowrap;margin:16px 0 0}[data-lage=quer] .links button{white-space:nowrap;font-size:calc(17px*var(--k));padding:0 calc(14px*var(--k));margin:4px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -194,7 +233,7 @@ header svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;st
 <div id="app">
 
 <header>
-<h1 class="got"><button id="home" aria-label="Tschau Sepp, zur Startseite"><img alt="" src="bild/titel-klein.png" width="794" height="120"></button></h1>
+<h1 class="got"><button id="home" aria-label="Tschau Sepp, zur Startseite"><img alt="" src="bild/marke-hell.png" width="834" height="156"></button></h1>
 <button id="bList" aria-label="Bestenliste"><svg viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 01-8 0zM8 5H4.500c0 4 1.500 5.500 4 5.500M16 5h3.500c0 4-1.500 5.500-4 5.500M12 14v4M8.500 20h7"/></svg></button>
 <button id="snd" aria-label="Ton" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/><path class="off" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
 <button id="bRules" aria-label="Spielregeln"><svg viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2 2-2 5-2 9-2V4c-4 0-7 0-9 2zM12 6v14"/></svg></button>
@@ -216,13 +255,13 @@ header svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;st
 <div id="ask" role="dialog" aria-label="Farbe wünschen"><div><p class="got">Was wünschst du?</p><section></section></div></div>
 </div>
 
-<div id="intro" class="open"><div class="in1"><div class="fan5" id="fan5" aria-hidden="true"></div><h2 id="it" tabindex="-1"><img alt="Tschau Sepp" src="bild/titel.png" width="863" height="430"></h2>
-<form class="tafel" id="iform" autocomplete="off"><label for="nm">Wie heisst du?</label><input id="nm" maxlength="14" placeholder="Dein Name" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go">
+<div id="intro" class="open"><div class="in1"><div class="fan5" id="fan5" aria-hidden="true"></div>
+<form class="tafel" id="iform" autocomplete="off"><h2 id="it" tabindex="-1"><img alt="Tschau Sepp" src="bild/marke.png" width="1540" height="286"></h2><label for="nm">Wie heisst du?</label><input id="nm" maxlength="14" placeholder="Dein Name" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go">
 <label class="on1"><input type="checkbox" id="onl">In der öffentlichen Bestenliste mitmachen. Ein Spitzname reicht.</label>
 <button class="btn" id="go" type="submit">Spielen</button><button class="btn alt" id="neu" type="button" hidden>Neue Partie</button></form>
 <div class="links"><button id="iList">Bestenliste</button><button id="iSet">Einstellungen</button><button id="iRules">So gehts</button></div></div></div>
 <div class="modal" id="dList" role="dialog" aria-modal="true" aria-label="Bestenliste"><div class="dl"><img class="vig" alt="" src="bild/vig-liste.png" width="222" height="126"><h2 class="got" tabindex="-1">Bestenliste</h2><div class="seg" id="lw" role="group" aria-label="Wer"><button data-w="alle">Alle</button><button data-w="hier">Dieses Gerät</button></div><div class="seg" id="lk" role="group" aria-label="Was"><button data-k="runden">Runden</button><button data-k="partien">Partien</button><button data-k="serie">Serie</button></div><table id="lt"></table><p id="ln" role="status"></p><button class="btn" data-x>Schliessen</button><p class="klein">Online gespeichert werden nur dein Name und deine Siege. <button id="ldel">Meinen Eintrag löschen</button></p></div></div>
-<div class="modal" id="dRules" role="dialog" aria-modal="true" aria-label="Spielregeln"><div class="dl"><img class="vig" alt="" src="bild/vig-regeln.png" width="257" height="134"><h2 class="got" tabindex="-1">So gehts</h2><p>Leg eine Karte mit gleicher Farbe oder gleichem Wert auf den Stapel. Tippe sie an oder wirf sie nach oben. Passt nichts, ziehst du eine Karte. Wer zuerst keine Karten mehr hat, gewinnt die Runde.</p><div id="rl"></div><h3>Tschau und Sepp</h3><p id="rc"></p><h3>Punkte</h3><p>Was du am Schluss noch in der Hand hast, kommt auf die Tafel: 6 bis 10 nach Wert, Ober 3, König 4, Ass 11, Under 20. Wer am wenigsten hat, wenn jemand das Limit erreicht, gewinnt die Partie.</p><h3>Die Karten</h3><p>Das Blatt stammt von einer Spielkartenfabrik in Hasle bei Burgdorf, um 1850. Quelle: gallica.bnf.fr / Bibliothèque nationale de France, über Wikimedia Commons, gemeinfrei. Für den Bildschirm aufgehellt und gereinigt.</p><h3>Tapeten und Buchstaben</h3><p>Tapeten und Bordüren sind echte Drucke, die meisten um 1850: Cooper Hewitt, Smithsonian Design Museum, New York, frei verwendbar (CC0). Titel, Zierrahmen, Hände und Bildchen stammen aus den «Proben der Haas’schen Giesserei in Basel», 1860: Universitätsbibliothek Basel, UBH AN VI 129, e-rara-94070, gemeinfrei.</p><button class="btn" data-x>Schliessen</button></div></div>
+<div class="modal" id="dRules" role="dialog" aria-modal="true" aria-label="Spielregeln"><div class="dl"><img class="vig" alt="" src="bild/vig-regeln.png" width="257" height="134"><h2 class="got" tabindex="-1">So gehts</h2><p>Leg eine Karte mit gleicher Farbe oder gleichem Wert auf den Stapel. Tippe sie an oder wirf sie nach oben. Passt nichts, ziehst du eine Karte. Wer zuerst keine Karten mehr hat, gewinnt die Runde.</p><div id="rl"></div><h3>Tschau und Sepp</h3><p id="rc"></p><h3>Punkte</h3><p>Was du am Schluss noch in der Hand hast, kommt auf die Tafel: 6 bis 10 nach Wert, Ober 3, König 4, Ass 11, Under 20. Wer am wenigsten hat, wenn jemand das Limit erreicht, gewinnt die Partie.</p><h3>Die Karten</h3><p>Das Blatt stammt von einer Spielkartenfabrik in Hasle bei Burgdorf, um 1850. Quelle: gallica.bnf.fr / Bibliothèque nationale de France, über Wikimedia Commons, gemeinfrei. Für den Bildschirm aufgehellt und gereinigt.</p><h3>Tapeten und Verzierungen</h3><p>Tapeten und Bordüren sind echte Drucke, die meisten um 1850: Cooper Hewitt, Smithsonian Design Museum, New York, frei verwendbar (CC0). Zierrahmen, Hände und Bildchen stammen aus den «Proben der Haas’schen Giesserei in Basel», 1860: Universitätsbibliothek Basel, UBH AN VI 129, e-rara-94070, gemeinfrei.</p><button class="btn" data-x>Schliessen</button></div></div>
 <div class="modal" id="dSet" role="dialog" aria-modal="true" aria-label="Einstellungen"><div class="dl"><img class="vig" alt="" src="bild/vig-einst.png" width="276" height="140"><h2 class="got" tabindex="-1">Einstellungen</h2><h3>Hintergrund: <span id="gn"></span></h3><div class="gr" id="gr" role="group" aria-label="Hintergrund"></div><h3>Spiel</h3><div id="sl"></div><h3>Regelcode</h3><p>Damit am anderen Tisch genau gleich gespielt wird.</p><div class="code"><input id="code" aria-label="Regelcode" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="cp">Kopieren</button><button id="ld">Laden</button></div><p id="cm" role="status"></p><p>Neue Regeln gelten ab der nächsten Partie.</p><div class="duo"><button class="btn alt" data-x>Schliessen</button><button class="btn" id="ng">Neue Partie</button></div></div></div>
 <div class="modal" id="dEnd" role="dialog" aria-modal="true" aria-label="Rundenende"><div class="dl"><div class="pic" id="ep"></div><h2 class="got" id="et" tabindex="-1"></h2><table id="eb"></table><p id="ez" role="status"></p><button class="btn" id="en">Nächste Runde</button></div></div>
 
@@ -334,18 +373,28 @@ const el=[...Array(36).keys()].map(id=>{const d=document.createElement('div');d.
 const tilt=[];
 function skin(){BOT=R.deck?ALT:NEU;if(S&&$('o1')){const m=[...document.querySelectorAll('.opp')].map(o=>o.dataset.m);seats();m.forEach((x,i)=>mood(i+1,x))}el.forEach((e,id)=>e.firstChild.innerHTML=face(id)+rueck());$('ask').querySelector('section').innerHTML=SU.map((n,i)=>`<button>${symImg(i)}${n}</button>`).join('');root.classList.toggle('ohne',!R.tag)}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');let ME='';
-const who=p=>p?BOT[p-1].n:'Du',nameT=p=>p?BOT[p-1].n:esc(ME||'Du'),say=t=>$('msg').textContent=t,V=(p,a,b)=>who(p)+' '+(p?b:a);
+const who=p=>p?BOT[p-1].n:'Du',nameT=p=>p?BOT[p-1].n:esc(ME||'Du'),say=t=>{$('msg').textContent=t;$('msg').classList.toggle('lang',t.length>32)},V=(p,a,b)=>who(p)+' '+(p?b:a);
 class Stop extends Error{}
 const nap=(ms,raw)=>{const g=gen;return new Promise((ok,no)=>setTimeout(()=>g===gen?ok():no(new Stop),raw?ms:ms*[1.4,1,.6][R.tempo]))};
 
-function size(){const w=innerWidth,h=innerHeight;root.style.setProperty('--cw',Math.round(Math.max(56,Math.min(w*.215,h*(h<=520?.155:h>700&&w>700?.128:.118),156)))+'px');const V=(k,v)=>root.style.setProperty(k,Math.round(v)+'px');const q=h<=520&&w>=560,t=w>=700&&h>=700;V('--av',q?Math.min(h*.18,w*.105-20):Math.max(74,Math.min(h*.14,170)));V('--sl',q?112:Math.max(96,Math.min(w*.3,160)));V('--fw',q?Math.min(w*.125,h*.42):t?Math.min(w*.26,h*.25):Math.min(w*.31,h*.23));V('--ft',q?Math.min(w*.125,h*.42)*2.1:t?Math.min(500,h*.5):Math.min(360,w*.84,h*.5));V('--ht',q?190:t?300:Math.max(126,Math.min(230,w-190)));V('--g',q?26:Math.max(14,Math.min(w*.066,58)))}
+function size(){
+ const w=innerWidth,h=innerHeight,V=(k,v)=>root.style.setProperty(k,Math.round(v)+'px'),G=S?S.n-1:R.opp;
+ const l=h<=520&&w>=560?'flach':w>=700&&h>520?(w>h*1.08?'quer':'hoch'):'handy',f=l==='flach',quer=l==='quer',gross=quer||l==='hoch';
+ // Kartenbreite: so gross, dass Kopf, Gegner, Stapel und Hand genau in die Höhe passen
+ const cw=Math.round(quer?Math.max(84,Math.min(w*(G>2?.146:.165),(h-200)/3.12,240)):gross?Math.max(84,Math.min(w*.2,(h-340)/4.46,240)):Math.max(56,Math.min(w*.215,h*(f?.155:.118),156)));
+ const k=gross?Math.max(.8,Math.min(1.5,cw/145)):1,rc=Math.max(220,Math.min(w*.24,400));
+ root.dataset.lage=l;root.classList.toggle('gross',gross);root.style.setProperty('--k',k.toFixed(3));root.style.setProperty('--kn',(quer&&G>2?k*.8:k).toFixed(3));V('--cw',cw);V('--rc',rc);
+ V('--av',quer?Math.min(cw*.95,(w-rc-2*cw-108)/G-22):gross?Math.min(cw*.92,w/G-30):f?Math.min(h*.18,w*.105-20):Math.max(74,Math.min(h*.14,170)));
+ V('--sl',gross?Math.min(w*.3,300):f?112:Math.max(96,Math.min(w*.3,160)));V('--g',gross?Math.min(w*.07,90):f?26:Math.max(14,Math.min(w*.066,58)));
+ V('--fw',quer?Math.min(w*.166,h*.36):gross?Math.min(w*.3,h*.24):f?Math.min(w*.125,h*.42):Math.min(w*.31,h*.23));
+ V('--ft',gross?560*k:f?250:360);V('--ht',f?170:quer?240:gross?Math.min(300*k,w-330):Math.max(120,Math.min(230,w-196)))}
 function at(id,x,y,r,s,z,dn){const e=el[id];e.style.zIndex=e._fly?900:z;e.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`;e.classList.toggle('dn',!!dn)}
 function lay(){if(!S)return;const o=app.getBoundingClientRect(),cw=$('deck').offsetWidth,ch=$('deck').offsetHeight,q=e=>{const b=e.getBoundingClientRect();return[b.left-o.left,b.top-o.top,b.width,b.height]};
- const mine=S.hands[0],n=mine.length,W=$('hand').offsetWidth;let step=n>1?Math.min(cw*.8,(W-cw)/(n-1)):0;const two=n>1&&step<cw*.36,per=two?Math.ceil(n/2):n;if(two)step=Math.min(cw*.8,(W-cw)/(per-1));
+ const mine=S.hands[0],n=mine.length,W=$('hand').offsetWidth;const eng=cw*(root.classList.contains('gross')?.97:.8);let step=n>1?Math.min(eng,(W-cw)/(n-1)):0;const two=n>1&&step<cw*.36,per=two?Math.ceil(n/2):n;if(two)step=Math.min(eng,(W-cw)/(per-1));
  $('hand').style.height=ch*(two?1.46:1)+8+'px';
  let[x,y]=q($('deck'));S.deck.forEach((c,i)=>at(c,x-Math.min(i,8)*.6,y-Math.min(i,8)*.9,0,1,i,1));
  [x,y]=q($('pile'));S.pile.forEach((c,i)=>{const t=tilt[c]=tilt[c]||[Math.random()*18-9,Math.random()*10-5,Math.random()*8-4];at(c,x+t[1],y+t[2],t[0],1,100+i,0)});
- for(let p=1;p<S.n;p++){const f=document.querySelector(`#o${p} .fan`);if(!f)continue;const[a,b,w,h]=q(f),k=S.hands[p].length,s=.44,st=k>1?Math.min(cw*s*.42,(Math.min(w,cw*1.9)-cw*s)/(k-1)):0;
+ for(let p=1;p<S.n;p++){const f=document.querySelector(`#o${p} .fan`);if(!f)continue;const[a,b,w,h]=q(f),k=S.hands[p].length,s=Math.min(.44,w*.5/cw),st=k>1?Math.min(cw*s*.42,(Math.min(w,cw*1.9)-cw*s)/(k-1)):0;
   S.hands[p].forEach((c,i)=>{const m=i-(k-1)/2;at(c,a+w/2-cw/2+m*st,b+h-ch/2-ch*s/2+Math.abs(m)*1.3,m*Math.min(5,34/k),s,200+i,1)})}
  [x,y]=q($('hand'));const my=waiting&&S.turn===0;
  mine.forEach((c,i)=>{const row=two&&i>=per?1:0,j=row?i-per:i,m=j-((row?n-per:per)-1)/2,ok=my&&E.legal(S,c)&&(drawn==null||c===drawn);
@@ -358,12 +407,11 @@ function hud(){$('slate').innerHTML=`<small>bis ${S.r.limit}</small>`+S.tot.map(
  $('dirn').style.display=S.n>2?'':'none';$('dirn').classList.toggle('rev',S.dir<0);
  const my=waiting&&S.turn===0;$('dl').textContent=S.pend?(my?`Nimm ${S.pend}`:`+${S.pend}`):my&&drawn==null?'Ziehen':'Stapel';$('deck').classList.toggle('go',!!(my&&drawn==null&&!E.can(S,0).length));
  $('pass').hidden=!(my&&drawn!=null);$('call').hidden=!$('pass').hidden;
- const h=S.hands[0].length,c=$('call');const w=win?win.w:h===1?'Sepp!':'Tschau!';if(c.dataset.w!==w){c.dataset.w=w;c.firstChild.innerHTML=ruf(w);c.setAttribute('aria-label',w+' rufen')}c.className=win?'live':armed?'armed':my&&(h===1||h===2)?'':'idle';$('msg').className=my||win?'du':''}
-function seats(){$('opps').innerHTML=BOT.slice(0,S.n-1).map((b,i)=>`<button class="opp" id="o${i+1}" data-m="ok">${b.f}<div class="fan"></div><b>${b.n}</b><span class="say"></span></button>`).join('');
+ const h=S.hands[0].length,c=$('call');const w=win?win.w:h===1?'Sepp!':'Tschau!';if(c.dataset.w!==w){c.dataset.w=w;c.firstChild.textContent=w;c.setAttribute('aria-label',w+' rufen')}c.className=win?'live':armed?'armed':my&&(h===1||h===2)?'':'idle';$('msg').classList.toggle('du',!!(my||win))}
+function seats(){size();$('opps').innerHTML=BOT.slice(0,S.n-1).map((b,i)=>`<button class="opp" id="o${i+1}" data-m="ok">${b.f}<div class="fan"></div><b>${b.n}</b><span class="say"></span></button>`).join('');
  document.querySelectorAll('.opp').forEach((o,i)=>o.onclick=()=>catcher&&catcher(i+1))}
 function mood(p,m){if(p)$('o'+p).dataset.m=m}
-const ruf=w=>`<img alt="${w}" src="bild/ruf-${w[0]==='T'?'tschau':'sepp'}.png">`;
-function talk(p,t,big){if(!p)return;const b=$('o'+p).querySelector('.say');if(big)b.innerHTML=ruf(t);else b.textContent=t;b.className='say show'+(big?' big':'');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('show'),big?1700:2000)}
+function talk(p,t,big){if(!p)return;const b=$('o'+p).querySelector('.say');b.textContent=t;b.className='say show'+(big?' big':'');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('show'),big?1700:2000)}
 
 /* ---------- Ton ---------- */
 let AC=null;const unlock=()=>{try{const A=window.AudioContext||window.webkitAudioContext;if(!AC&&A)AC=new A();if(AC)AC.resume()}catch{}};['touchend','mousedown','keydown'].forEach(t=>addEventListener(t,unlock,true));
@@ -448,7 +496,7 @@ document.addEventListener('touchmove',e=>{if(e.cancelable&&!(e.target.closest&&e
 layer.addEventListener('keydown',e=>{const k=e.target.closest('.me');if(!k||!['Enter',' ','ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const h=S.hands[0],c=+k.dataset.id;if(e.key[0]==='A')el[h[(h.indexOf(c)+(e.key==='ArrowLeft'?-1:1)+h.length)%h.length]].focus();else tryPlay(c)});
 $('deck').onclick=()=>{if(waiting&&!S.turn&&drawn==null)waiting('draw')};
 $('pass').onclick=()=>waiting&&drawn!=null&&waiting('pass');
-$('call').onclick=()=>{if(win)return win.ok();const h=S.hands[0].length;if(waiting&&!S.turn&&h<3){armed=armed?null:1;return hud()}say('Rufen musst du erst bei der zweitletzten und der letzten Karte.')};
+$('call').onclick=()=>{if(win)return win.ok();const h=S.hands[0].length;if(waiting&&!S.turn&&h<3){armed=armed?null:1;return hud()}say('Rufen erst bei den letzten zwei Karten.')};
 $('en').onclick=()=>{hide('dEnd');S.fin?match():(gen++,clear(),run(round))};addEventListener('keydown',e=>{if(e.key==='Escape'){hide('dRules');hide('dSet')}});
 document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>hide(b.closest('.modal').id));
 for(const d of['dRules','dSet'])$(d).addEventListener('click',e=>{if(e.target===$(d))hide(d)});

@@ -1,8 +1,8 @@
 // Die Version setzt build.js aus dem Inhalt der Seite.
-const V='tschau-sepp-ecd9ac72',FONTS='tschau-sepp-schriften-2',KARTEN='tschau-sepp-karten-2';
+const V='tschau-sepp-2a4237e7',FONTS='tschau-sepp-schriften-2',KARTEN='tschau-sepp-karten-2';
 const FILES=['./','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 const BILDER=[...Array(36).keys()].map(i=>`karten/${i}.jpg`).concat('karten/rueckseite.jpg',[0,1,2,3].map(i=>`karten/farbe-${i}.png`),['koebi','fridolin','hansueli','koenig'].map(n=>`karten/kopf-${n}.jpg`),
-  ['titel.png','titel-klein.png','ruf-tschau.png','ruf-sepp.png','hand.png','hand-l.png','rahmen.png','spitze.png','leiste.jpg','gruenband.jpg','papier.jpg','vig-einst.png','vig-regeln.png','vig-liste.png'].concat(['spalier','lilien','streu','streifen','schloss'].map(n=>`tapete-${n}.jpg`)).map(n=>'bild/'+n));
+  ['marke.png','marke-hell.png','hand.png','hand-l.png','rahmen.png','spitze.png','leiste.jpg','gruenband.jpg','papier.jpg','vig-einst.png','vig-regeln.png','vig-liste.png'].concat(['spalier','lilien','streu','streifen','schloss'].map(n=>`tapete-${n}.jpg`)).map(n=>'bild/'+n));
 
 async function fonts(){
   const css=(await (await fetch('./')).text()).match(/https:\/\/fonts\.googleapis\.com\/css2[^"]+/)[0].replace(/&amp;/g,'&');
